@@ -11,8 +11,9 @@ const read = panel.querySelector('.ins-read');
 const hint = panel.querySelector('.ins-hint');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// The photo waits until the panel is close to the screen, so it does not slow the first load.
 const photo = new Image();
-photo.src = panel.dataset.src;
+new IntersectionObserver(([en], io) => { if (en.isIntersecting) { photo.src = panel.dataset.src; io.disconnect(); } }, { rootMargin: '800px 0px' }).observe(panel);
 
 // Scratches live in paint space (0 to 1), so they stay put while the light moves.
 const rand = (() => { let s = 12; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
@@ -135,4 +136,4 @@ panel.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click',
 
 new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); }).observe(panel);
 addEventListener('resize', size, { passive: true });
-if (photo.complete) size(); else photo.addEventListener('load', size, { once: true });
+photo.addEventListener('load', size, { once: true });

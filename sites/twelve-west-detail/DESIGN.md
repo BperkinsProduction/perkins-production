@@ -91,3 +91,9 @@ Zero em dashes, zero stock words (leverage, seamless, empower, unlock, robust, a
 - Photos are served as WebP at 480, 720 and 960 wide from public/img/w through src/components/Photo.astro, which picks the size the screen needs. The JPEGs stay as the masters. Photo weight for the page went from about 5.3 MB to 2.3 MB. New photos need the three copies made too.
 - Link preview: public/img/share.jpg (1200 by 630, the neon sign over the Corvette) with og and twitter tags in the layout and on the proposal, so a texted link shows a picture card.
 - The award strip numbers (100%, 30 reviews, 3.5K followers) count up the first time the strip scrolls into view. They are real numbers from his Facebook page; the page holds the final values.
+
+## Speed pass (Nov 30, 2026)
+- Fonts are served from public/fonts (Latin only, copied from Google Fonts) with @font-face written in Base.astro, and Archivo and Barlow 400 are preloaded. This removed the headline jump on desktop (layout shift 0.12 to 0) and two outside servers from every first load.
+- The phone hero photo has WebP copies at 1200, 1800 and 2400 wide (public/img/w/hero-ending-*.webp). Desktop hides that hero but still downloads it, so it gets the 1200 copy there.
+- The inspection light photo is WebP and only loads when the panel is within 800px of the screen.
+- Tab icon: public/favicon.svg (the blue sparkle from the logo) and apple-touch-icon.png for iPhone home screens.

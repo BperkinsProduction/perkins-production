@@ -6,6 +6,10 @@ import { shop } from '../data/shop.js';
 const film = page('film/hero-scrub.mp4');
 const poster = img('hero-poster.jpg');
 const ending = img('hero-ending.jpg');
+// The phone hero crops the photo to a tall frame, so it shows about twice the screen width.
+// Desktop hides this hero (but still downloads it), so it gets the small copy there.
+const endingSet = [1200, 1800, 2400].map((w) => `${img(`w/hero-ending-${w}.webp`)} ${w}w`).join(', ');
+const endingSizes = '(prefers-reduced-motion: reduce) 100vw, (max-width: 1024px) 196vw, (pointer: coarse) 196vw, 600px';
 ---
 <section class="scrub-wrap" id="top" aria-label={`${shop.name}, Walkersville, Maryland`}>
   <div class="scrub-stage">
@@ -40,7 +44,7 @@ const ending = img('hero-ending.jpg');
 
 <section class="static-hero" aria-label={`${shop.name}, Walkersville, Maryland`}>
   <div class="ph-stage">
-    <img src={ending} width="2400" height="1350" alt="A red Corvette Stingray under the LED lights in the Twelve West Detail bay" fetchpriority="high">
+    <img src={ending} srcset={endingSet} sizes={endingSizes} width="2400" height="1350" alt="A red Corvette Stingray under the LED lights in the Twelve West Detail bay" fetchpriority="high">
     <canvas class="ph-grade" aria-hidden="true"></canvas>
     <div class="ph-sign" aria-hidden="true"><img class="t" src={page("sign/s00.webp")} alt="" width="1295" height="329" decoding="async"><img class="g" src={page("sign/g00.webp")} alt="" width="1295" height="329" decoding="async"></div>
     <div class="ph-hint" aria-hidden="true"><span class="ph-hand"></span>Drag across the car to polish</div>

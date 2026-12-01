@@ -1,6 +1,18 @@
 ---
 import '../styles/site.css';
-import { img } from '../lib/paths.js';
+import { img, page } from '../lib/paths.js';
+// Fonts are served from the site itself (Latin only, from Google Fonts) and the two that
+// the first screen needs are preloaded, so the headline does not jump when they arrive.
+const font = (f) => page(`fonts/${f}`);
+const face = (family, file, weight, extra = '') =>
+  `@font-face{font-family:'${family}';font-style:normal;font-weight:${weight};${extra}font-display:swap;src:url(${font(file)}) format('woff2');}`;
+const fontFaces = [
+  face('Archivo', 'archivo-var.woff2', '500 900', 'font-stretch:62% 125%;'),
+  face('Barlow', 'barlow-400.woff2', 400),
+  face('Barlow', 'barlow-500.woff2', 500),
+  face('Barlow', 'barlow-600.woff2', 600),
+  face('JetBrains Mono', 'jetbrains-mono-500.woff2', 500),
+].join('');
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 // The picture card a text or Facebook post shows when someone shares the link.
@@ -26,9 +38,11 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 <meta property="og:image:alt" content="The Twelve West Detail neon sign over a freshly detailed red Corvette">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0d11">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href={page('favicon.svg')} type="image/svg+xml">
+<link rel="apple-touch-icon" href={page('apple-touch-icon.png')}>
+<link rel="preload" href={font('archivo-var.woff2')} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={font('barlow-400.woff2')} as="font" type="font/woff2" crossorigin>
+<style is:inline set:html={fontFaces}></style>
 </head>
 <body>
 <div class="env" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
