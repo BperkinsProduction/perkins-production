@@ -1,3 +1,7 @@
+---
+import { Picture } from 'astro:assets';
+import cover from '../../assets/matterport/salon-cover.jpg';
+---
 <!-- Matterport 3D/VR -->
 <section id="matterport" class="alt-bg">
     <div class="section-header fade-in">
@@ -12,7 +16,14 @@
     <div class="matterport-grid fade-in">
         <div class="matterport-item" style="grid-column: span 2;">
             <div class="matterport-embed">
-                <iframe src="https://my.matterport.com/show/?m=9zKWY8ZmbjB&play=1&qs=1&ts=2&brand=0&hr=0" width="100%" height="100%" frameborder="0" loading="lazy" allowfullscreen allow="autoplay; fullscreen; web-share; xr-spatial-tracking;" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+                <button type="button" class="mp-cover" data-tour="https://my.matterport.com/show/?m=9zKWY8ZmbjB&play=1&qs=1&ts=2&brand=0&hr=0" aria-label="Start the 3D tour of Jagger | James Salon">
+                    <Picture src={cover} formats={['avif', 'webp']} widths={[600, 1100, 1700, 2200]} sizes="(max-width: 900px) 100vw, 1100px" alt="Inside Jagger | James Salon: a row of plum styling chairs along floor to ceiling windows" loading="lazy" decoding="async" />
+                    <div class="mp-cover-cta">
+                        <i class="mp-play" aria-hidden="true"></i>
+                        <b>Step Inside</b>
+                        <em>Jagger | James Salon, in 3D</em>
+                    </div>
+                </button>
             </div>
             <div class="matterport-info">
                 <h3>Interactive 3D Tour</h3>

@@ -277,6 +277,18 @@
         }
     }
 
+    // ===== MATTERPORT: cover photo until tapped, then load the live tour =====
+    document.querySelectorAll('.mp-cover').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const f = document.createElement('iframe');
+            f.src = btn.dataset.tour;
+            f.title = btn.getAttribute('aria-label') || '3D tour';
+            f.setAttribute('allow', 'autoplay; fullscreen; web-share; xr-spatial-tracking;');
+            f.setAttribute('allowfullscreen', '');
+            btn.replaceWith(f);
+        });
+    });
+
     // ===== WEDDING DAY COLLAGE: tiles open the shared lightbox =====
     document.querySelectorAll('.day-tile').forEach(tile => {
         tile.addEventListener('click', () => openLightbox(tile.dataset.full));
