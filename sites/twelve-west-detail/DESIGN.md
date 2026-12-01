@@ -103,3 +103,8 @@ Zero em dashes, zero stock words (leverage, seamless, empower, unlock, robust, a
 - The car typed in "Your details" is checked against the chosen size with the same vehicle list as the finder. A mismatch shows "Heads up: a Tahoe is priced as a Large, not Mid. Switch to Large" before any deposit.
 - Paid bookings get "Add drop off to my calendar": a .ics file with the address, the amounts, and a reminder an hour before. Requests without a price do not, since nothing is confirmed yet.
 - The inspection light canvas takes keyboard focus; arrow keys move the light (Shift for bigger steps).
+
+## QA pass (Nov 30, 2026)
+- The finder also reads numbers split from letters stuck to them, so "Silverado 2500HD" is XL (it was Large) while "330i" and "X5" still match. 23 vehicles checked.
+- The still hero on wide screens (Reduce Motion on a computer, tablets) is capped at 60vh with the sign at most 760px wide, so the headline and buttons sit on the first screen.
+- Checked and fine: every "Choose this" button, hold to polish by keyboard, the photo viewer by keyboard (Enter opens, Tab stays inside, Escape returns focus), every section with Reduce Motion on.

@@ -17,12 +17,16 @@ export const vehicles = [
 const makes = ['chevy', 'chevrolet', 'ford', 'gmc', 'ram', 'dodge', 'jeep', 'toyota', 'honda', 'nissan', 'hyundai', 'kia', 'subaru', 'mazda', 'volkswagen', 'vw', 'bmw', 'mercedes', 'benz', 'audi', 'lexus', 'acura', 'infiniti', 'cadillac', 'lincoln', 'buick', 'tesla', 'volvo', 'porsche', 'land rover', 'genesis', 'mini', 'chrysler', 'mitsubishi', 'rivian'];
 
 // Returns { size, model } for the best match, or null.
+// The text is also read with numbers split from letters stuck to them, so "2500HD" finds
+// "2500" and "hd", while names like "330i" and "x5" still match as typed.
 export function findSize(text) {
   const t = ' ' + text.toLowerCase().replace(/[^a-z0-9\- ]/g, ' ').replace(/\s+/g, ' ') + ' ';
+  const split = t.replace(/(\d)([a-z])/g, '$1 $2');
   let best = null;
   for (const [size, words] of vehicles) {
     for (const w of words) {
-      if (t.includes(' ' + w + ' ') && (!best || w.length > best.model.length)) best = { size, model: w };
+      const found = t.includes(' ' + w + ' ') || split.includes(' ' + w + ' ');
+      if (found && (!best || w.length > best.model.length)) best = { size, model: w };
     }
   }
   return best;

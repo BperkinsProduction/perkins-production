@@ -555,3 +555,5 @@
   .size-check b { color: var(--white); }
   .size-check .linkish { font: inherit; font-weight: 600; color: var(--blue); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .ins-panel canvas:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: inherit; }
+  /* the still hero on a wide screen (Reduce Motion on a computer): keep the headline on the first screen */
+  @media (min-width: 721px) { .static-hero .ph-sign { width: min(86%, 760px); top: 7%; } .static-hero .ph-hint { top: auto; bottom: 30%; } .static-hero .ph-stage { max-height: 60vh; width: 100%; } .static-hero .ph-stage > img { object-position: 50% 62%; } .static-hero .wrap { margin-top: -9vh; } }
