@@ -18,6 +18,13 @@ const films = [
         <div class="divider"></div>
         <p>Cinematic films that let you relive your day, again and again</p>
     </div>
+    <div class="film-reel-wrap fade-in">
+        <button type="button" class="film-card film-reel" data-src="/films/wedding-highlights.mp4" data-title="Wedding highlights" aria-label="Play the wedding highlights film">
+            <img src="/films/wedding-highlights.jpg" alt="A groom dips his bride into a kiss on the lawn" width="1920" height="1080" loading="lazy" decoding="async">
+            <div class="film-play"><span></span></div>
+            <div class="film-label">Highlights <em>Five weddings, one minute</em></div>
+        </button>
+    </div>
     <div class="films-grid">
         {films.map((film) => (
             <button type="button" class:list={['film-card', { 'film-featured': film.featured }, 'fade-in']} data-video={film.id} data-title={film.title} aria-label={film.play}>

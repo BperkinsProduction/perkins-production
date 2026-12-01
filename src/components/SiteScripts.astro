@@ -284,6 +284,19 @@
             const id = card.dataset.video;
             const title = card.dataset.title || 'Wedding film';
             card.classList.add('playing');
+            if (card.dataset.src) {
+                // Self-hosted film: native player, only downloaded once someone presses play
+                const v = document.createElement('video');
+                v.src = card.dataset.src; v.controls = true; v.autoplay = true; v.playsInline = true;
+                v.poster = card.querySelector('img') ? card.querySelector('img').src : '';
+                v.setAttribute('aria-label', title);
+                const box = document.createElement('div');   // controls must not sit inside a <button>
+                box.className = card.className;
+                box.appendChild(v);
+                card.replaceWith(box);
+                v.play().catch(() => {});
+                return;
+            }
             card.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         });
     });
