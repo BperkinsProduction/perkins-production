@@ -409,6 +409,37 @@ section { padding: 7rem 3rem; }
     grid-template-columns: repeat(3, 1fr);
 }
 
+/* One wedding, ten frames (Weddings section) */
+.wedding-day { max-width: 1200px; margin: 4.5rem auto 0; }
+.wedding-day-head { text-align: center; margin-bottom: 1.8rem; padding: 0 1rem; }
+.wedding-day-head h3 {
+    font-family: 'Josefin Slab', serif; font-weight: 400; font-size: 0.85rem;
+    letter-spacing: 4px; text-transform: uppercase; color: var(--text-accent); margin: 0 0 0.7rem;
+}
+.wedding-day-head p {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem;
+    color: var(--text-secondary, var(--text-primary)); max-width: 560px; margin: 0 auto; line-height: 1.5;
+}
+.day-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 240px;
+    grid-auto-flow: dense; gap: 6px;
+}
+.day-tile {
+    position: relative; overflow: hidden; padding: 0; border: 0; margin: 0;
+    background: var(--bg-card); cursor: zoom-in; display: block; width: 100%; height: 100%;
+}
+.day-tile picture, .day-tile img { display: block; width: 100%; height: 100%; }
+.day-tile img { object-fit: cover; transition: transform 0.9s ease, opacity 0.4s ease; opacity: 0.92; }
+.day-tile:hover img, .day-tile:focus-visible img { transform: scale(1.035); opacity: 1; }
+.day-tile:focus-visible { outline: 1px solid var(--text-accent); outline-offset: 2px; }
+.day-big { grid-column: span 2; grid-row: span 2; }
+.day-tall { grid-row: span 2; }
+.day-wide { grid-column: span 2; }
+@media (max-width: 700px) {
+    .wedding-day { margin-top: 3rem; }
+    .day-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 44vw; gap: 4px; }
+}
+
 .photo-item {
     position: relative; overflow: hidden; cursor: default;
     background: var(--bg-card); aspect-ratio: 1;

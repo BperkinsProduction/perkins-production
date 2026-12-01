@@ -1,0 +1,45 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import d01 from '../../assets/weddings/day-01.jpg';
+import d02 from '../../assets/weddings/day-02.jpg';
+import d03 from '../../assets/weddings/day-03.jpg';
+import d04 from '../../assets/weddings/day-04.jpg';
+import d05 from '../../assets/weddings/day-05.jpg';
+import d06 from '../../assets/weddings/day-06.jpg';
+import d07 from '../../assets/weddings/day-07.jpg';
+import d08 from '../../assets/weddings/day-08.jpg';
+import d10 from '../../assets/weddings/day-10.jpg';
+import d11 from '../../assets/weddings/day-11.jpg';
+
+// One wedding told in ten frames. shape: big = 2x2, tall = 1x2, wide = 2x1. pos = object-position for the crop.
+const shots = [
+    { src: d04, shape: 'big',  pos: '50% 40%', alt: 'The couple kiss in front of the county seal after their vows' },
+    { src: d01, shape: 'tall', pos: '45% 30%', alt: 'The bride laughing as she arrives with her bouquet' },
+    { src: d02, shape: 'tall', pos: '50% 35%', alt: 'White roses and blue delphinium in the bridal bouquet' },
+    { src: d03, shape: 'wide', pos: '50% 50%', alt: 'Hands joined for the ring exchange' },
+    { src: d05, shape: 'tall', pos: '50% 50%', alt: 'Both wedding rings, his hand resting over hers' },
+    { src: d06, shape: 'tall', pos: '50% 50%', alt: 'A kiss under a stone garden archway' },
+    { src: d10, shape: 'wide', pos: '50% 30%', alt: 'The couple laughing together in the autumn garden' },
+    { src: d07, shape: 'tall', pos: '45% 30%', alt: 'The bride smiling over the groom’s shoulder' },
+    { src: d08, shape: 'tall', pos: '50% 50%', alt: 'Walking hand in hand down a leaf covered path' },
+    { src: d11, shape: 'big',  pos: '45% 55%', alt: 'The couple small beneath a big yellow tree in an open field' },
+];
+const tiles = await Promise.all(shots.map(async (s) => ({
+    ...s,
+    full: (await getImage({ src: s.src, width: 1600, format: 'webp', quality: 82 })).src,
+})));
+const sizes = { big: '(max-width: 700px) 100vw, 600px', tall: '(max-width: 700px) 50vw, 300px', wide: '(max-width: 700px) 100vw, 600px' };
+---
+<div class="wedding-day fade-in">
+    <div class="wedding-day-head">
+        <h3>One Day, Start to Finish</h3>
+        <p>Vows under the county seal in the morning, then a slow walk through the garden while the leaves turned.</p>
+    </div>
+    <div class="day-grid">
+        {tiles.map((t) => (
+            <button type="button" class:list={['day-tile', `day-${t.shape}`]} data-full={t.full} aria-label={`View full size: ${t.alt}`}>
+                <Picture src={t.src} formats={['avif', 'webp']} widths={[400, 800, 1200]} sizes={sizes[t.shape]} alt={t.alt} loading="lazy" decoding="async" style={`object-position: ${t.pos}`} />
+            </button>
+        ))}
+    </div>
+</div>

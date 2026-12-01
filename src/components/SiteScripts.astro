@@ -277,6 +277,11 @@
         }
     }
 
+    // ===== WEDDING DAY COLLAGE: tiles open the shared lightbox =====
+    document.querySelectorAll('.day-tile').forEach(tile => {
+        tile.addEventListener('click', () => openLightbox(tile.dataset.full));
+    });
+
     // ===== WEDDING FILMS CLICK-TO-PLAY =====
     document.querySelectorAll('.film-card').forEach(card => {
         card.addEventListener('click', () => {
