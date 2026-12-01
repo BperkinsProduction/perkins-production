@@ -124,6 +124,16 @@ function aim(e) {
   kick();
 }
 canvas.addEventListener('pointermove', aim);
+// Keyboards move the light too.
+canvas.addEventListener('keydown', (e) => {
+  const step = e.shiftKey ? 0.12 : 0.05;
+  const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+  if (!d) return;
+  e.preventDefault();
+  tx = Math.min(1, Math.max(0, tx + d[0])); ty = Math.min(1, Math.max(0, ty + d[1]));
+  if (!user) { user = true; hint.classList.add('gone'); }
+  kick();
+});
 canvas.addEventListener('pointerdown', aim);
 
 panel.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => {

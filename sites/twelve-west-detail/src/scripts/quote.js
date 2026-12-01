@@ -47,6 +47,7 @@ function setSize(i) {
   updatePackageCards();
   renderServices();
   update();
+  if ($('sizeCheck')) checkCarSize();
 }
 document.querySelectorAll('.size').forEach((b) => b.addEventListener('click', () => setSize(+b.dataset.size)));
 
@@ -232,7 +233,19 @@ $('qSlots').addEventListener('click', (e) => {
   $('err').textContent = '';
 });
 
-$('fCar').addEventListener('input', () => { carTyped = true; });
+// The car typed in the details should match the size the price is for. If it does not,
+// say so and offer the right size in one tap, before they pay a deposit on the wrong price.
+let carTimer = 0;
+function checkCarSize() {
+  const box = $('sizeCheck'), hit = findSize($('fCar').value);
+  if (!hit || hit.size === state.size) { box.hidden = true; return; }
+  const name = SIZES[hit.size], model = hit.model.replace(/\b\w/g, (c) => c.toUpperCase());
+  box.innerHTML = 'Heads up: ' + (/^[AEIOU]/i.test(model) ? 'an ' : 'a ') + '<b></b> is priced as ' + (/^[AEIOUX]/.test(name) ? 'an ' : 'a ') + name + ', not ' + SIZES[state.size] + '. <button type="button" class="linkish">Switch to ' + name + '</button>';
+  box.querySelector('b').textContent = model;
+  box.querySelector('button').addEventListener('click', () => { setSize(hit.size); box.hidden = true; });
+  box.hidden = false;
+}
+$('fCar').addEventListener('input', () => { carTyped = true; clearTimeout(carTimer); carTimer = setTimeout(checkCarSize, 350); });
 
 // Photos with the booking. In the demo they stay on this device; on the real site they go
 // to Chad with the booking.
@@ -258,18 +271,35 @@ $('fPhotos').addEventListener('change', (e) => {
   renderShots();
 });
 
+// A missing detail: the message shows on the step that needs it, which scrolls into view
+// and glows for a moment. The button can be a long way below the step on a phone.
+function showError(msg, at) {
+  $('err').textContent = msg;
+  clearStepError();
+  const step = at.closest('.step');
+  const note = document.createElement('p');
+  note.className = 'step-err'; note.setAttribute('role', 'alert'); note.textContent = msg;
+  (at.closest('label') || at).after(note);
+  step.classList.remove('flag'); void step.offsetWidth; step.classList.add('flag');
+  at.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  if (at.matches('input')) setTimeout(() => at.focus({ preventScroll: true }), 450);
+}
+function clearStepError() { document.querySelectorAll('.step-err').forEach((n) => n.remove()); }
+['fCar', 'fName', 'fPhone'].forEach((id) => $(id).addEventListener('input', clearStepError));
+['qDays', 'qSlots'].forEach((id) => $(id).addEventListener('click', (e) => { if (e.target.closest('button:not([disabled])')) clearStepError(); }));
+
 let pending = null;
 $('builder').addEventListener('submit', (e) => {
   e.preventDefault();
   const q = quote();
   const name = $('fName').value.trim(), phone = $('fPhone').value.trim(), car = $('fCar').value.trim();
-  let err = '';
-  if (!state.day) err = 'Pick a day.';
-  else if (!state.slot) err = 'Pick a drop off time.';
-  else if (!car) err = 'Add the year, make and model.';
-  else if (!name) err = 'Add your name.';
-  else if (phone.replace(/\D/g, '').length < 10) err = 'Add a mobile number so ' + shop.owner + ' can text you.';
-  if (err) { $('err').textContent = err; return; }
+  let err = '', at = null;
+  if (!state.day) { err = 'Pick a day.'; at = $('qDays'); }
+  else if (!state.slot) { err = 'Pick a drop off time.'; at = $('qSlots'); }
+  else if (!car) { err = 'Add the year, make and model.'; at = $('fCar'); }
+  else if (!name) { err = 'Add your name.'; at = $('fName'); }
+  else if (phone.replace(/\D/g, '').length < 10) { err = 'Add a mobile number so ' + shop.owner + ' can text you.'; at = $('fPhone'); }
+  if (err) { showError(err, at); return; }
   pending = { q, name, phone, car, notes: $('fNotes').value.trim() };
   if (q.deposit) {
     const when = parseDay(state.day).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
@@ -312,6 +342,29 @@ function renderTexts(paid, q, first, day) {
   });
 }
 
+// A calendar file for the drop off, so a booked customer can save it in one tap.
+// Times are local (no time zone), which every calendar reads as the phone's own time.
+function calendarFile(q, first, notes) {
+  const [, h, m, ap] = state.slot.match(/(\d+):(\d+)\s*(AM|PM)/i);
+  const hour = (+h % 12) + (/pm/i.test(ap) ? 12 : 0);
+  const d = state.day.replace(/-/g, '');
+  const t = (min) => d + 'T' + String(Math.floor(min / 60)).padStart(2, '0') + String(min % 60).padStart(2, '0') + '00';
+  const start = hour * 60 + +m;
+  const esc = (x) => x.replace(/[\\,;]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Twelve West Detail//Booking//EN', 'BEGIN:VEVENT',
+    'UID:' + d + '-' + hour + m + '-' + Date.now() + '@twelvewestdetail',
+    'DTSTAMP:' + stamp, 'DTSTART:' + t(start), 'DTEND:' + t(start + 30),
+    'SUMMARY:' + esc('Drop off at ' + shop.name + ': ' + q.svcName),
+    'LOCATION:' + esc(shop.street + ', ' + shop.town),
+    'DESCRIPTION:' + esc(q.svcName + '. ' + money(q.deposit) + ' deposit paid, ' + money(q.total - q.deposit) + (q.from ? ' or so' : '') + ' due at pickup. Questions? Call or text ' + shop.phone + '.'),
+    'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Drop off at ' + shop.name + ' in an hour'), 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR',
+  ];
+  return URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
+}
+
 function finish(paid) {
   const { q, name, phone, car, notes } = pending;
   const day = parseDay(state.day).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
@@ -334,6 +387,10 @@ function finish(paid) {
     $('rText').appendChild(pics);
   }
   renderTexts(paid, q, first, day);
+  const cal = $('calBtn');
+  if (cal.href.startsWith('blob:')) URL.revokeObjectURL(cal.href);
+  cal.hidden = !paid;
+  if (paid) cal.href = calendarFile(q, first, notes);
   $('rReply').textContent = paid ? 'Thanks ' + first + '! See you ' + parseDay(state.day).toLocaleDateString('en-US', { weekday: 'long' }) + ' at ' + state.slot + '.' : 'Hey ' + first + ', I can do that for you. Sending your price now.';
   $('builder').style.display = 'none';
   $('checkout').hidden = true;

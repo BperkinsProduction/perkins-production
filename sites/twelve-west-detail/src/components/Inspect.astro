@@ -9,7 +9,7 @@ import { shop } from '../data/shop.js';
     <p class="lede">Detailers check paint with an inspection light. Move it across the hood. Those rings of fine scratches are swirl marks, left by car washes and dirty towels. Then see the same paint after {shop.owner} corrects it.</p>
 
     <div class="ins-panel" id="insPanel" data-src={img('w/paint-panel.webp')}>
-      <canvas aria-hidden="true"></canvas>
+      <canvas tabindex="0" role="img" aria-label="Paint under an inspection light. Use the arrow keys to move the light."></canvas>
       <div class="ins-modes" role="group" aria-label="Paint condition">
         <button type="button" data-mode="0" aria-pressed="true">Before</button>
         <button type="button" data-mode="1" aria-pressed="false">After {shop.owner}</button>

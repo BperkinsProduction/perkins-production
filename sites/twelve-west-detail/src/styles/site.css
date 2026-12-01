@@ -546,3 +546,12 @@
   /* menu links land below the sticky header; the two sections with no top padding get a little air too */
   html { scroll-padding-top: 64px; }
   #ceramic, #visit { scroll-margin-top: 28px; }
+
+  /* booking: a missing detail shows on its own step, and the step glows once */
+  .step-err { color: #ff9b9b; font-size: .9rem; margin: 10px 0 0; flex-basis: 100%; grid-column: 1 / -1; }
+  .step.flag { animation: stepflag 1.4s var(--ease); }
+  @keyframes stepflag { 0%, 100% { border-color: var(--line); box-shadow: none; } 20% { border-color: #ff8a8a; box-shadow: 0 0 0 3px rgba(255,138,138,.18); } }
+  .size-check { margin: 0; font-size: .9rem; color: #ffd27a; background: rgba(255,210,122,.07); border: 1px solid rgba(255,210,122,.25); border-radius: 10px; padding: 10px 12px; grid-column: 1 / -1; }
+  .size-check b { color: var(--white); }
+  .size-check .linkish { font: inherit; font-weight: 600; color: var(--blue); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .ins-panel canvas:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: inherit; }

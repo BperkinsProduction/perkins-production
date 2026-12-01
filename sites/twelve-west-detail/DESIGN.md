@@ -97,3 +97,9 @@ Zero em dashes, zero stock words (leverage, seamless, empower, unlock, robust, a
 - The phone hero photo has WebP copies at 1200, 1800 and 2400 wide (public/img/w/hero-ending-*.webp). Desktop hides that hero but still downloads it, so it gets the 1200 copy there.
 - The inspection light photo is WebP and only loads when the panel is within 800px of the screen.
 - Tab icon: public/favicon.svg (the blue sparkle from the logo) and apple-touch-icon.png for iPhone home screens.
+
+## Booking fixes (Nov 30, 2026)
+- A missing detail no longer shows only by the Book button: the message appears on the step that needs it, the step glows once, scrolls into view, and the field gets focus (showError in quote.js).
+- The car typed in "Your details" is checked against the chosen size with the same vehicle list as the finder. A mismatch shows "Heads up: a Tahoe is priced as a Large, not Mid. Switch to Large" before any deposit.
+- Paid bookings get "Add drop off to my calendar": a .ics file with the address, the amounts, and a reminder an hour before. Requests without a price do not, since nothing is confirmed yet.
+- The inspection light canvas takes keyboard focus; arrow keys move the light (Shift for bigger steps).

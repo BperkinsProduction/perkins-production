@@ -40,6 +40,7 @@ const pct = depositRate * 100;
             <label class="f full">Year, make and model
               <input type="text" id="fCar" placeholder="2021 Ford F-150" autocomplete="off" required>
             </label>
+            <p class="size-check full" id="sizeCheck" aria-live="polite" hidden></p>
             <label class="f">Your name
               <input type="text" id="fName" autocomplete="name" required>
             </label>
@@ -99,6 +100,7 @@ const pct = depositRate * 100;
           <div class="lines" id="rLines"></div>
           <div class="total"><span id="rLabel">Total</span><b id="rTotal"></b></div>
           <p class="fine" id="rNext"></p>
+          <a class="btn btn-blue" id="calBtn" href="#" download="twelve-west-detail.ics" style="width:100%;margin-top:8px" hidden>Add drop off to my calendar</a>
           <button class="btn btn-ghost" type="button" id="againBtn" style="width:100%;margin-top:8px">Start another quote</button>
         </div>
         <div class="result-card">
