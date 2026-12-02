@@ -22,4 +22,4 @@ export const payments = [
   { when: 'When the site launches', amount: 2500 },
 ];
 export const priceNote = 'Local rate. You do the kind of work that should have a site to match, and I want to be the one who builds it.';
-export const dated = 'October 2026';
+export const dated = 'December 2026';
