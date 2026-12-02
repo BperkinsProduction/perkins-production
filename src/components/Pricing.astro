@@ -28,6 +28,7 @@ import { text } from '../utils/text';
                         <li set:html={text(f)} />
                     ))}
                 </ul>
+                {tier.example && <a href={tier.example.href} class="pricing-example" set:html={text(tier.example.label)} />}
                 <a href="#contact" class="pricing-cta" set:html={text(tier.cta)} />
             </div>
         ))}

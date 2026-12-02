@@ -13,6 +13,8 @@ export interface PricingTier {
     featured?: boolean;
     /** The Cinematic tier: wide card with a screenshot (an image in src/assets/) */
     shot?: ImageMetadata;
+    /** Optional in-page link to a real example of this service */
+    example?: { href: string; label: string };
 }
 
 export const pricingTiers: PricingTier[] = [
@@ -139,6 +141,7 @@ export const pricingTiers: PricingTier[] = [
             'Licensed music',
         ],
         cta: 'Book Now',
+        example: { href: '#brand-film', label: 'Watch an example' },
     },
     {
         name: 'Starter',
