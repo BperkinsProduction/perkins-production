@@ -129,20 +129,22 @@ import { $, api as call, toast } from './api.js';
     const list = $('videoList'); list.innerHTML = '';
     const pick = $('mobilePick'); pick.innerHTML = '';
     for (const v of S.data.manifest.videos) {
-      const latest = v.versions[v.versions.length - 1].v;
+      const newest = v.versions[v.versions.length - 1], latest = newest.v;
       const open = notesFor(v.id, latest).filter(n => !n.parent && n.status === 'open').length;
       const ok = approvalOf(v.id, latest);
       const b = el('button', 'vid' + (v.id === S.videoId ? ' on' : ''));
       b.type = 'button';
+      // Dec 2, Brice: the title card as a thumbnail on every video in the list
+      if (newest.poster) { const im = el('img', 'thumb'); im.src = newest.poster; im.alt = ''; im.loading = 'lazy'; b.append(im); }
       b.append(el('div', 't', v.title));
       const m = el('div', 'm');
-      m.append(el('span', '', latest));
+      m.append(el('span', '', labelOf(newest)));
       if (ok) m.append(el('span', 'ok', 'Approved'));
       else if (open) m.append(el('span', 'open', `${open} open`));
       b.append(m);
       b.addEventListener('click', () => selectVideo(v.id));
       list.append(b);
-      const o = el('option', '', `${v.title} (${latest})${ok ? ', approved' : open ? `, ${open} open` : ''}`);
+      const o = el('option', '', `${v.title} (${labelOf(newest)})${ok ? ', approved' : open ? `, ${open} open` : ''}`);
       o.value = v.id; o.selected = v.id === S.videoId;
       pick.append(o);
     }
