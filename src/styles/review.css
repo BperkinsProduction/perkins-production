@@ -53,6 +53,9 @@ main.stage { padding: 24px 28px 40px; min-width: 0; }
 .versions { display: flex; gap: 6px; flex-wrap: wrap; }
 .versions button { font-family: var(--slab); letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; padding: 6px 12px; border: 1px solid var(--line); color: var(--ink2); transition: all 0.4s var(--ease); }
 .versions button.on { border-color: var(--gold); color: var(--gold); }
+.versions button.older { border: 0; padding: 0; font-family: inherit; letter-spacing: 0; text-transform: none; font-size: 0.72rem; color: var(--ink2); opacity: 0.5; text-decoration: underline; text-underline-offset: 2px; }
+.versions button.older:hover { opacity: 0.8; }
+.versions .oldnote { font-size: 0.8rem; color: var(--ink2); align-self: center; }
 .versions button .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); margin-left: 6px; vertical-align: 1px; }
 
 .player { position: relative; background: #000; border: 1px solid var(--line); aspect-ratio: 16 / 9; overflow: hidden; user-select: none; -webkit-user-select: none; }

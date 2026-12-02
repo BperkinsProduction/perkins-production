@@ -153,12 +153,21 @@ import { $, api as call, toast } from './api.js';
     $('videoTitle').textContent = v.title;
     $('videoSub').textContent = [labelOf(ver), ver.date, v.note].filter(Boolean).join('  ·  ');
     const box = $('versions'); box.innerHTML = '';
+    // Dec 2, Brice: reviewers should watch the newest version; an older one is still reachable, but only through a
+    // small quiet link, and when it is open the page says so with a clear way back.
     if (v.versions.length > 1) {
-      for (const x of v.versions) {
-        const b = el('button', x.v === S.version ? 'on' : '', labelOf(x));
+      const latest = v.versions[v.versions.length - 1];
+      if (S.version === latest.v) {
+        const older = v.versions[v.versions.length - 2];
+        const a = el('button', 'older', 'earlier version');
+        a.type = 'button';
+        a.addEventListener('click', () => selectVideo(v.id, older.v));
+        box.append(a);
+      } else {
+        box.append(el('span', 'oldnote', `This is ${labelOf(ver)}, an earlier version.`));
+        const b = el('button', 'on', `Back to ${labelOf(latest)}`);
         b.type = 'button';
-        if (approvalOf(v.id, x.v)) b.append(el('span', 'dot'));
-        b.addEventListener('click', () => selectVideo(v.id, x.v));
+        b.addEventListener('click', () => selectVideo(v.id, latest.v));
         box.append(b);
       }
     }
