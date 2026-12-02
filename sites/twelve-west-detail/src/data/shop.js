@@ -11,6 +11,8 @@ export const shop = {
   instagram: 'https://www.instagram.com/twelve_west_detail',
   followers: '3.5K',
   reviews: { count: 30, recommend: '100%', url: 'https://www.facebook.com/TwelveWestDetail/reviews' },
+  // Checked on Google Dec 1, 2026.
+  google: { rating: '4.9', count: 52, url: 'https://www.google.com/maps/search/?api=1&query=Twelve+West+Detail+Walkersville+MD' },
   email: '12westdetail@gmail.com',
   award: { title: 'Voted Best Detailing Service', detail: 'Frederick News-Post Best of the Best, 2020 winner' },
   hours: [

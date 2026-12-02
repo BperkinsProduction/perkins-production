@@ -373,6 +373,7 @@
   .award span[data-count] { font: inherit; color: inherit; font-variant-numeric: tabular-nums; }
   .award a.badge { text-decoration: none; }
   .award a.badge:hover b { color: var(--blue); }
+  @media (max-width: 720px) { .award .wrap { flex-direction: column; align-items: stretch; gap: 16px; } }
 
   /* specialty */
   .specialty { position: relative; border-radius: 20px; overflow: hidden; min-height: 420px; display: flex; align-items: flex-end; }

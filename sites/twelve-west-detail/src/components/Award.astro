@@ -21,6 +21,10 @@ const fol = count(shop.followers);
       <FacebookIcon />
       <div><b><span data-count={rec?.value} data-suffix={rec?.suffix} data-dp={rec?.dp}>{shop.reviews.recommend}</span> recommend on Facebook</b><span><span data-count={shop.reviews.count}>{shop.reviews.count}</span> reviews and <span data-count={fol?.value} data-suffix={fol?.suffix} data-dp={fol?.dp}>{shop.followers}</span> followers. Read them on Facebook</span></div>
     </a>
+    <a class="badge" href={shop.google.url} target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 4l5.9 12.6 13.8 1.6-10.2 9.4 2.7 13.6L24 34.4l-12.2 6.8 2.7-13.6L4.3 18.2l13.8-1.6z"/></svg>
+      <div><b><span data-count={shop.google.rating} data-dp="1">{shop.google.rating}</span> stars on Google</b><span>From <span data-count={shop.google.count}>{shop.google.count}</span> Google reviews. Read them on Google</span></div>
+    </a>
   </div>
 </div>
 
