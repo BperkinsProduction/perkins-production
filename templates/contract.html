@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Letter of Agreement · Perkins Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Slab:ital,wght@0,100..700;1,100..700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #111111;
+    --bg-card: #1a1a1a;
+    --bg-card-hover: #222222;
+    --text-primary: #f2efe9;
+    --text-secondary: #b4b0a8;
+    --text-accent: #c9a96e;
+    --text-accent-light: #d4b87a;
+    --border-subtle: #2a2a2a;
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg-primary); }
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.page { max-width: 860px; margin: 0 auto; padding: 4rem 3rem 3rem; }
+
+.howto {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1rem 3rem;
+    background: var(--bg-card);
+    border-left: 1px solid var(--text-accent);
+    color: var(--text-secondary);
+    font-family: 'Josefin Slab', serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.howto strong { color: var(--text-accent); font-weight: 400; }
+
+.letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 2.5rem;
+}
+.letterhead svg { height: 64px; width: auto; display: block; }
+.doc-title { text-align: right; }
+.doc-title h1 {
+    font-family: 'Josefin Slab', serif;
+    font-size: 1.7rem;
+    font-weight: 300;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+.doc-title .divider { width: 60px; height: 1px; background: var(--text-accent); margin: 0.9rem 0 1rem auto; }
+.doc-meta {
+    font-family: 'Josefin Slab', serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    line-height: 2;
+}
+.doc-meta span { color: var(--text-primary); }
+
+.label {
+    font-family: 'Josefin Slab', serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-accent);
+    margin-bottom: 0.6rem;
+}
+.clause { margin-bottom: 2.25rem; break-inside: avoid; }
+.clause p { margin-bottom: 0.75rem; }
+.clause p:last-child { margin-bottom: 0; }
+.clause .quiet { color: var(--text-secondary); font-style: italic; }
+
+.parties { display: flex; gap: 3rem; margin-bottom: 2.5rem; }
+.parties > div { flex: 1; }
+.parties .quiet { color: var(--text-secondary); }
+
+.schedule { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+.schedule th {
+    font-family: 'Josefin Slab', serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-align: left;
+    padding: 0 0.75rem 0.6rem 0;
+    border-bottom: 1px solid var(--text-accent);
+}
+.schedule th.num, .schedule td.num { text-align: right; padding-right: 0; white-space: nowrap; }
+.schedule td { padding: 0.8rem 0.75rem 0.8rem 0; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+.schedule td.num { color: var(--text-accent); font-weight: 500; }
+
+.signatures {
+    display: flex;
+    gap: 3rem;
+    margin: 3.5rem 0 3rem;
+    break-inside: avoid;
+}
+.signatures > div { flex: 1; }
+.sig-line { border-bottom: 1px solid var(--text-accent); height: 3rem; margin-bottom: 0.6rem; }
+.sig-meta { display: flex; justify-content: space-between; }
+
+footer { text-align: center; padding-top: 2rem; border-top: 1px solid var(--border-subtle); }
+footer svg { height: 45px; width: auto; opacity: 0.5; margin-bottom: 0.75rem; }
+footer p {
+    font-family: 'Josefin Slab', serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+@media screen and (max-width: 768px) {
+    .page { padding: 2.5rem 1.5rem 2rem; }
+    .howto { padding: 1rem 1.5rem; }
+    .letterhead, .parties, .signatures { flex-direction: column; gap: 1.5rem; }
+    .doc-title { text-align: left; }
+    .doc-title .divider { margin: 0.9rem auto 1rem 0; }
+}
+@media print {
+    html { font-size: 12px; }
+    .howto { display: none; }
+    .page { padding: 1.5rem 2.5rem; }
+    .letterhead { padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+    .clause { margin-bottom: 1.75rem; }
+    .signatures { margin: 2.5rem 0 2rem; }
+    @page { margin: 0; }
+    a { color: var(--text-accent); text-decoration: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="howto">Replace every <strong>[bracketed]</strong> value, then print to PDF with background graphics turned on. This bar will not print. One-time tip: have a lawyer read this template once, then reuse it with confidence.</div>
+
+<div class="page">
+
+<div class="letterhead">
+    <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perkins Production"><defs><linearGradient id="gGconH" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d4b87a"/><stop offset="50%" stop-color="#c9a96e"/><stop offset="100%" stop-color="#b8944f"/></linearGradient></defs><g transform="translate(20,40)"><g stroke="url(#gGconH)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="40" y="35" width="120" height="82" rx="6"/><circle cx="100" cy="41.5" r="0.9" fill="url(#gGconH)" stroke="none"/><rect x="46" y="47" width="108" height="64" rx="3" opacity="0.45"/><g opacity="0.7"><rect x="49.5" y="51" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="57" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="63" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="69" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="75" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="81" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="87" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="93" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="99" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="105" width="4.5" height="3.2" rx="0.6"/></g><circle cx="105" cy="79" r="24"/><circle cx="105" cy="79" r="18" opacity="0.85"/><circle cx="105" cy="79" r="12" opacity="0.7"/><circle cx="105" cy="79" r="5"/><path d="M102.6 76.2L102.6 81.8L107.4 79Z" fill="url(#gGconH)" stroke="url(#gGconH)" stroke-width="0.6"/><path d="M88 70A22 22 0 0 1 99 60" stroke="#fff" stroke-width="1.2" opacity="0.5"/><line x1="36" y1="120" x2="164" y2="120"/><path d="M36 120L164 120L172 138Q172 142 168 142L32 142Q28 142 28 138Z"/><line x1="50" y1="126" x2="150" y2="126" opacity="0.35"/><line x1="48" y1="130" x2="152" y2="130" opacity="0.35"/><rect x="86" y="134.5" width="28" height="4" rx="1" opacity="0.55"/><line x1="92" y1="142" x2="108" y2="142" opacity="0.6" stroke-width="1.8"/></g></g><g transform="translate(240,0)"><text x="0" y="120" font-family="Cormorant Garamond,Georgia,serif" font-size="84" font-weight="600" letter-spacing="2" fill="#e8e8e8">PERKINS</text><line x1="0" y1="140" x2="420" y2="140" stroke="url(#gGconH)" stroke-width="1.2"/><text x="0" y="180" font-family="Cormorant Garamond,Georgia,serif" font-size="22" font-weight="400" letter-spacing="14" fill="#999">PRODUCTION</text><line x1="0" y1="208" x2="20" y2="208" stroke="url(#gGconH)" stroke-width="1.5"/><text x="30" y="212" font-family="Josefin Slab,Georgia,serif" font-size="11" font-weight="400" letter-spacing="3.5" fill="#666">PHOTO + VIDEO + DESIGN</text></g></svg>
+    <div class="doc-title">
+        <h1>Letter of Agreement</h1>
+        <div class="divider"></div>
+        <div class="doc-meta">
+            Project <span>[PROJECT NAME]</span><br>
+            Date <span>[MONTH DAY, YEAR]</span>
+        </div>
+    </div>
+</div>
+
+<div class="parties">
+    <div>
+        <div class="label">Between</div>
+        <p>Brice Perkins<br>Perkins Production<br>Frederick, Maryland</p>
+        <p class="quiet">brice@perkinsproduction.com<br>(240) 818-1955</p>
+    </div>
+    <div>
+        <div class="label">And</div>
+        <p>[CLIENT NAME]<br>[BUSINESS NAME]<br>[CITY, STATE]</p>
+        <p class="quiet">[CLIENT EMAIL]<br>[CLIENT PHONE]</p>
+    </div>
+</div>
+
+<div class="clause">
+    <div class="label">The Project</div>
+    <p>[Two or three plain sentences describing the work: what will be photographed or filmed, where, and what the client receives when it is done. Example: A half-day brand photo session at the shop on Main Street. Perkins Production will deliver at least 40 edited images, sized for web and print, through a private online gallery.]</p>
+</div>
+
+<div class="clause">
+    <div class="label">Dates</div>
+    <p><strong>Shoot date:</strong> [Month Day, Year, with a start time and rough end time.]</p>
+    <p><strong>Delivery:</strong> [Final files delivered within X weeks of the shoot.]</p>
+</div>
+
+<div class="clause">
+    <div class="label">Price and Payment</div>
+    <p>The total for the project is <strong>[$0,000]</strong>, paid as follows:</p>
+    <table class="schedule">
+        <thead><tr><th>Payment</th><th>When</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+            <tr><td>Deposit</td><td>Due with this signed agreement. Holds the date.</td><td class="num">[$0,000]</td></tr>
+            <tr><td>Balance</td><td>[Due at delivery of final files.]</td><td class="num">[$0,000]</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="clause">
+    <div class="label">Rescheduling and Cancellation</div>
+    <p>Life happens. Either of us may reschedule with at least [48 hours] notice at no cost, and we will find a new date together. If the weather will not cooperate on an outdoor shoot, it moves to the next date that works for both of us.</p>
+    <p>If the client cancels the project outright, the deposit is kept as payment for the date that was held. If Perkins Production must cancel and we cannot find a new date, the deposit is returned in full.</p>
+</div>
+
+<div class="clause">
+    <div class="label">Usage Rights</div>
+    <p>The client may use the final images and video anywhere their business or family needs them: website, social media, print, advertising. Perkins Production keeps the copyright and may show the work in its own portfolio and marketing. [Remove that last part if the client needs privacy, and price accordingly.]</p>
+    <p class="quiet">Raw, unedited files are not part of the delivery.</p>
+</div>
+
+<div class="clause">
+    <div class="label">The Small Stuff</div>
+    <p><strong>Creative judgment:</strong> the client hires Perkins Production for its eye. Editing style, culling, and creative calls on the day belong to the photographer.</p>
+    <p><strong>Revisions:</strong> [one round of reasonable revision requests is included; further edits are billed at $XX per hour.]</p>
+    <p><strong>Files:</strong> the gallery stays online for [90 days]. After that, keeping a backup is the client's responsibility.</p>
+    <p><strong>If something goes wrong:</strong> if equipment fails or files are lost before delivery, Perkins Production will reshoot at no charge or refund everything paid, whichever the client prefers.</p>
+    <p><strong>Limit of liability:</strong> in any situation, the most Perkins Production owes the client under this agreement is the total the client has paid for this project. Perkins Production is not responsible for lost profits, lost business, or other indirect losses.</p>
+</div>
+
+<p class="quiet" style="font-style: italic; color: var(--text-secondary); margin-bottom: 0.5rem;">Signed and agreed:</p>
+
+<div class="signatures">
+    <div>
+        <div class="sig-line"></div>
+        <div class="sig-meta">
+            <div class="label">[Client Name]</div>
+            <div class="label">Date</div>
+        </div>
+    </div>
+    <div>
+        <div class="sig-line"></div>
+        <div class="sig-meta">
+            <div class="label">Brice Perkins</div>
+            <div class="label">Date</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perkins Production"><defs><linearGradient id="gGconF" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d4b87a"/><stop offset="50%" stop-color="#c9a96e"/><stop offset="100%" stop-color="#b8944f"/></linearGradient></defs><g transform="translate(20,40)"><g stroke="url(#gGconF)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="40" y="35" width="120" height="82" rx="6"/><circle cx="100" cy="41.5" r="0.9" fill="url(#gGconF)" stroke="none"/><rect x="46" y="47" width="108" height="64" rx="3" opacity="0.45"/><g opacity="0.7"><rect x="49.5" y="51" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="57" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="63" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="69" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="75" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="81" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="87" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="93" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="99" width="4.5" height="3.2" rx="0.6"/><rect x="49.5" y="105" width="4.5" height="3.2" rx="0.6"/></g><circle cx="105" cy="79" r="24"/><circle cx="105" cy="79" r="18" opacity="0.85"/><circle cx="105" cy="79" r="12" opacity="0.7"/><circle cx="105" cy="79" r="5"/><path d="M102.6 76.2L102.6 81.8L107.4 79Z" fill="url(#gGconF)" stroke="url(#gGconF)" stroke-width="0.6"/><path d="M88 70A22 22 0 0 1 99 60" stroke="#fff" stroke-width="1.2" opacity="0.5"/><line x1="36" y1="120" x2="164" y2="120"/><path d="M36 120L164 120L172 138Q172 142 168 142L32 142Q28 142 28 138Z"/><line x1="50" y1="126" x2="150" y2="126" opacity="0.35"/><line x1="48" y1="130" x2="152" y2="130" opacity="0.35"/><rect x="86" y="134.5" width="28" height="4" rx="1" opacity="0.55"/><line x1="92" y1="142" x2="108" y2="142" opacity="0.6" stroke-width="1.8"/></g></g><g transform="translate(240,0)"><text x="0" y="120" font-family="Cormorant Garamond,Georgia,serif" font-size="84" font-weight="600" letter-spacing="2" fill="#e8e8e8">PERKINS</text><line x1="0" y1="140" x2="420" y2="140" stroke="url(#gGconF)" stroke-width="1.2"/><text x="0" y="180" font-family="Cormorant Garamond,Georgia,serif" font-size="22" font-weight="400" letter-spacing="14" fill="#999">PRODUCTION</text><line x1="0" y1="208" x2="20" y2="208" stroke="url(#gGconF)" stroke-width="1.5"/><text x="30" y="212" font-family="Josefin Slab,Georgia,serif" font-size="11" font-weight="400" letter-spacing="3.5" fill="#666">PHOTO + VIDEO + DESIGN</text></g></svg>
+    <p>Perkins Production · Frederick, Maryland · Photo + Video + Design</p>
+</footer>
+
+</div>
+</body>
+</html>
