@@ -45,6 +45,11 @@ import { $, api as call, toast } from './api.js';
   }
   const currentVideo = () => S.data?.manifest.videos.find(v => v.id === S.videoId);
   const currentVersion = () => currentVideo()?.versions.find(v => v.v === S.version);
+  // A version's `v` is its storage key (notes and approvals hang off it); `label` is what
+  // reviewers see, so internal version counts never show on the page or in the address.
+  const labelOf = x => (x && (x.label || x.v)) || '';
+  const hashOf = x => labelOf(x).toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const curLabel = () => labelOf(currentVersion());
   const notesFor = (id, ver) => S.data.notes.filter(n => n.video === id && n.version === ver);
   const topNotes = () => notesFor(S.videoId, S.version).filter(n => !n.parent).sort((a, b) => a.t - b.t || a.at.localeCompare(b.at));
   const repliesOf = id => S.data.notes.filter(n => n.parent === id).sort((a, b) => a.at.localeCompare(b.at));
@@ -86,7 +91,8 @@ import { $, api as call, toast } from './api.js';
       const saved = store.get(`review-pos-${S.project}`);
       const [vid, ver] = (location.hash.slice(1) || saved || '').split('@');
       const pick = m.videos.find(v => v.id === vid) || m.videos[0];
-      selectVideo(pick.id, pick.versions.some(x => x.v === ver) ? ver : null);
+      const hit = pick.versions.find(x => x.v === ver || hashOf(x) === ver);
+      selectVideo(pick.id, hit ? hit.v : null);
       showWho();
     } else {
       if (!currentVideo()) { const v = S.data.manifest.videos[0]; selectVideo(v.id); return; }
@@ -109,8 +115,8 @@ import { $, api as call, toast } from './api.js';
       if (currentVersion().poster) video.poster = currentVersion().poster; else video.removeAttribute('poster');
       video.load();
     }
-    history.replaceState(null, '', `#${id}@${S.version}`);
-    store.set(`review-pos-${S.project}`, `${id}@${S.version}`);
+    history.replaceState(null, '', `#${id}@${hashOf(currentVersion())}`);
+    store.set(`review-pos-${S.project}`, `${id}@${hashOf(currentVersion())}`);
     renderAll();
   }
 
@@ -145,11 +151,11 @@ import { $, api as call, toast } from './api.js';
   function renderHead() {
     const v = currentVideo(), ver = currentVersion();
     $('videoTitle').textContent = v.title;
-    $('videoSub').textContent = [ver.v, ver.date, v.note].filter(Boolean).join('  ·  ');
+    $('videoSub').textContent = [labelOf(ver), ver.date, v.note].filter(Boolean).join('  ·  ');
     const box = $('versions'); box.innerHTML = '';
     if (v.versions.length > 1) {
       for (const x of v.versions) {
-        const b = el('button', x.v === S.version ? 'on' : '', x.v);
+        const b = el('button', x.v === S.version ? 'on' : '', labelOf(x));
         b.type = 'button';
         if (approvalOf(v.id, x.v)) b.append(el('span', 'dot'));
         b.addEventListener('click', () => selectVideo(v.id, x.v));
@@ -183,7 +189,7 @@ import { $, api as call, toast } from './api.js';
     } else {
       st.className = 'state';
       const open = topNotes().filter(n => n.status === 'open').length;
-      st.textContent = open ? `${open} open note${open > 1 ? 's' : ''} on ${S.version}. Approve when it is ready to finish.` : `When ${S.version} is right, approve it and Brice will make the final.`;
+      st.textContent = open ? `${open} open note${open > 1 ? 's' : ''} on ${curLabel()}. Approve when it is ready to finish.` : `When ${curLabel()} is right, approve it and Brice will make the final.`;
     }
     $('approveBtn').hidden = Boolean(a);
     $('unapproveBtn').hidden = !a;
@@ -192,7 +198,7 @@ import { $, api as call, toast } from './api.js';
   function renderNotes() {
     const all = topNotes();
     const open = all.filter(n => n.status === 'open').length;
-    $('notesCount').textContent = `Notes on ${S.version}  ·  ${open} open`;
+    $('notesCount').textContent = `Notes on ${curLabel()}  ·  ${open} open`;
     for (const b of $('filters').children) b.classList.toggle('on', b.dataset.f === S.filter);
     const shown = all.filter(n => S.filter === 'all' || n.status === S.filter);
     const list = $('list'); list.innerHTML = '';
@@ -303,7 +309,7 @@ import { $, api as call, toast } from './api.js';
 
   function openApprove() {
     const open = topNotes().filter(n => n.status === 'open').length;
-    $('approveText').textContent = `Approve ${currentVideo().title} ${S.version} as ${S.name}?` + (open ? ` There ${open === 1 ? 'is' : 'are'} still ${open} open note${open > 1 ? 's' : ''}.` : ' Brice will make the final from this version.');
+    $('approveText').textContent = `Approve ${currentVideo().title} ${curLabel()} as ${S.name}?` + (open ? ` There ${open === 1 ? 'is' : 'are'} still ${open} open note${open > 1 ? 's' : ''}.` : ' Brice will make the final from this version.');
     $('approveModal').hidden = false;
   }
   async function approve(action) {
