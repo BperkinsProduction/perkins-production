@@ -2,8 +2,9 @@
 export const shop = {
   name: 'Twelve West Detail',
   owner: 'Chad',
-  phone: '(301) 304-5510',
-  phoneHref: 'tel:3013045510',
+  // Chad's working number (Brice, Dec 1 2026). The old (301) 304-5510 on his site, Google and Facebook is dead.
+  phone: '(301) 514-7307',
+  phoneHref: 'tel:+13015147307',
   street: '12 West Frederick Street, Unit B',
   town: 'Walkersville, MD 21793',
   mapUrl: 'https://maps.google.com/?q=12+West+Frederick+Street+Unit+B,+Walkersville,+MD+21793',
