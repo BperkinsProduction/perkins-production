@@ -416,7 +416,7 @@
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gallery img, .inside img { transition: none; } }
   @media (max-width: 560px) {
-    .ph-stage { max-height: max(285px, 48svh); }
+    .ph-stage { width: 100%; max-height: max(285px, 48svh); }
     .static-hero .ctas .btn-ghost { display: none; }
   }
   @media (max-width: 374px) {
