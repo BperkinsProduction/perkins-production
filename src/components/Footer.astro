@@ -1,11 +1,13 @@
 ---
 import Logo from './Logo.astro';
+const year = new Date().getFullYear();
 ---
 <!-- Footer -->
 <footer>
     <div class="footer-logo">
-        <Logo id="gGfooter" />
+        <Logo id="gGfooter" compact />
     </div>
-    <p style="margin-bottom:0.5rem;">Web design, photography, video, and 3D tours in Frederick, MD. Serving Maryland, DC, and Northern Virginia.</p>
-    <p>&copy; 2026 Perkins Production. All rights reserved.</p>
+    <p>Web design, photography, film, and 3D tours in Frederick, MD.<br>Serving Maryland, DC, and Northern Virginia.</p>
+    <p><a href="tel:+12408181955">(240) 818-1955</a><a href="mailto:brice@perkinsproduction.com">brice@perkinsproduction.com</a></p>
+    <p class="footer-small">&copy; {year} Perkins Production. All rights reserved.</p>
 </footer>

@@ -20,7 +20,7 @@
         let current = '';
         sections.forEach(s => {
             if (s.offsetParent === null) return; // collapsed sections do not count
-            if (window.scrollY >= s.offsetTop - 120) current = s.id;
+            if (s.id && window.scrollY >= s.offsetTop - 120) current = s.id; // unnamed bands belong to the section above
         });
         navLinks.forEach(link => {
             link.classList.toggle('active', link.getAttribute('href') === '#' + current);
@@ -61,7 +61,7 @@
     });
     function animateScrollTo(dest, id) {
         const startY = window.scrollY;
-        const endY = Math.round(dest.getBoundingClientRect().top + window.scrollY);
+        const endY = Math.round(dest.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(dest).scrollMarginTop) || 0));
         const dist = endY - startY;
         if (!dist) return;
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -88,7 +88,7 @@
         function setOpen(open, scroll) {
             group.hidden = !open;
             btn.setAttribute('aria-expanded', String(open));
-            btn.textContent = open ? 'Hide the photo, video, and 3D work' : 'See the photo, video, and 3D work';
+            btn.textContent = open ? 'Hide the full galleries' : 'See the full galleries';
             if (open && scroll) requestAnimationFrame(() => animateScrollTo(group, null));
         }
         btn.addEventListener('click', () => setOpen(group.hidden, group.hidden));
@@ -172,12 +172,16 @@
             cards.forEach(c => {
                 const on = (c.dataset.group || '').split(' ').includes(group);
                 c.hidden = !on;
+                if (on && c.classList.contains('cinematic-card')) { c.classList.add('visible'); return; } // full-width row of its own
                 if (on) { c.style.transitionDelay = (n * 0.08) + 's'; c.classList.add('visible'); n++; }
             });
             grid.classList.toggle('cols-2', n === 2);
             grid.classList.toggle('cols-4', n === 4);
         }
-        tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.group)));
+        tabs.forEach(t => t.addEventListener('click', () => { show(t.dataset.group); grid.scrollLeft = 0; }));
+        // A price button fills in "What do you need?" on the contact form
+        const need = document.getElementById('contact-need');
+        grid.querySelectorAll('.pricing-cta').forEach(a => a.addEventListener('click', () => { if (need && a.dataset.need) need.value = a.dataset.need; }));
         show('web');
     })();
 
@@ -412,7 +416,7 @@
             if (wheelOp === null || Math.abs(vis - wheelOp) > 0.006 || Math.abs(rise - wheelRise) > 0.004) {
                 wheelOp = vis; wheelRise = rise;
                 wheel.style.opacity = ((0.35 + 0.65 * rise) * out).toFixed(3);
-                wheel.style.transform = 'translateY(' + ((1 - rise) * 22).toFixed(2) + 'vh)';
+                wheel.style.transform = 'translateY(' + ((1 - rise) * 30).toFixed(2) + 'vh)';
             }
             var on = Math.round(u);
             if (on !== dotOn) { dotOn = on; dots.forEach(function (d, i) { d.classList.toggle('on', i === on); }); }

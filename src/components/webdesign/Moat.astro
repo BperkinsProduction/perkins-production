@@ -1,3 +1,16 @@
+---
+import { Picture } from 'astro:assets';
+import jaguar from '../../assets/shoot/jaguar.jpg';
+import headshot from '../../assets/shoot/headshot.jpg';
+import salon from '../../assets/matterport/salon-cover.jpg';
+
+// Proof for "I shoot it": one product, one person, one place
+const shots = [
+    { src: jaguar, label: 'Your product', pos: '55% 60%', alt: 'A silver vintage roadster parked in front of a stone barn' },
+    { src: headshot, label: 'Your people', pos: '50% 30%', alt: 'A smiling woman in a black top in front of woven wall hangings' },
+    { src: salon, label: 'Your place', pos: '50% 50%', alt: 'A row of plum styling chairs along floor to ceiling salon windows' },
+];
+---
 <!-- The differentiator -->
 <div class="wd-moat">
     <h3 class="fade-in">The thing nobody else offers</h3>
@@ -6,7 +19,15 @@
         <p class="moat-l"><span>I host it.</span></p>
         <p class="moat-l moat-gold"><span>I shoot it.</span></p>
     </div>
-    <p class="moat-body fade-in">Most web designers hand you a finished site and tell you to go find photos. I spend my days behind a camera, so the photography and film in your site are shot by me, on your property, in your light. Your site never looks like stock, because none of it is.</p>
+    <p class="moat-body fade-in">Most web designers hand you a finished site and tell you to go find photos. I spend my days behind a camera, so the photography and film in your site are shot by me, on your property, in your light. So your site looks like your business, because it is.</p>
+    <div class="moat-shots fade-in">
+        {shots.map((s) => (
+            <figure>
+                <Picture src={s.src} formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(max-width: 768px) 70vw, 380px" alt={s.alt} loading="lazy" decoding="async" style={`object-position: ${s.pos}`} />
+                <figcaption>{s.label}</figcaption>
+            </figure>
+        ))}
+    </div>
     <div class="moat-film fade-in">
         <span id="brand-film" class="anchor-offset" aria-hidden="true"></span>
         <button type="button" class="film-card film-reel" data-src="/films/brand-film-fitness.mp4" data-title="Anna Will Fitness brand film" aria-label="Play the Anna Will Fitness brand film">

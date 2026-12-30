@@ -2,13 +2,23 @@
 import { Picture } from 'astro:assets';
 import { pricingTiers } from '../data/pricing';
 import { text } from '../utils/text';
+import type { PricingTier } from '../data/pricing';
+
+// Which "What do you need?" option the contact form should land on
+function need(tier: PricingTier): string {
+    if (tier.groups === 'web') return 'A new website';
+    if (tier.groups === 'care') return 'Monthly website care';
+    if (tier.name.startsWith('Matterport')) return 'A 3D tour';
+    if (tier.name.startsWith('Wedding') || tier.name === 'Photo + Film') return 'Wedding photo or film';
+    return 'Photos or video';
+}
 ---
 <!-- Pricing -->
 <section id="pricing" class="alt-bg">
     <div class="section-header fade-in">
         <h2>Pricing</h2>
         <div class="divider"></div>
-        <p>Starting rates for websites, monthly care, photography, and film</p>
+        <p>Starting prices, so you know where you stand before we talk.</p>
     </div>
     <div class="pricing-tabs fade-in" role="tablist" aria-label="Pricing categories">
         <button type="button" class="pricing-tab active" role="tab" aria-selected="true" data-group="web">Web Design</button>
@@ -19,19 +29,21 @@ import { text } from '../utils/text';
     <div class="pricing-grid">
         {pricingTiers.map((tier) => (
             <div class:list={['pricing-card', { featured: tier.featured, 'cinematic-card': tier.shot }, 'scale-in']} data-group={tier.groups}>
-                {tier.shot && <div class="tier-shot" aria-hidden="true"><Picture src={tier.shot} formats={['avif', 'webp']} widths={[380, 570, 760]} sizes="(max-width: 768px) calc(100vw - 76px), (max-width: 1024px) 45vw, 260px" alt="" loading="lazy" decoding="async" /></div>}
-                <h3 set:html={text(tier.name)} />
-                <div class="price" set:html={text(tier.price)} />
-                <div class="price-note" set:html={text(tier.note)} />
+                {tier.shot && <div class="tier-shot" aria-hidden="true"><Picture src={tier.shot} formats={['avif', 'webp']} widths={[380, 570, 760, 1140]} sizes="(max-width: 768px) 78vw, 460px" alt="" loading="lazy" decoding="async" /></div>}
+                <div class="tier-head">
+                    <h3 set:html={text(tier.name)} />
+                    <div class="price" set:html={text(tier.price)} />
+                    <div class="price-note" set:html={text(tier.note)} />
+                </div>
                 <ul class="features">
                     {tier.features.map((f) => (
                         <li set:html={text(f)} />
                     ))}
                 </ul>
                 {tier.example && <a href={tier.example.href} class="pricing-example" set:html={text(tier.example.label)} />}
-                <a href="#contact" class="pricing-cta" set:html={text(tier.cta)} />
+                <a href="#contact" class="pricing-cta" data-need={need(tier)} set:html={text(tier.cta)} />
             </div>
         ))}
     </div>
-    <p class="pricing-note fade-in">Every project is unique. Prices reflect starting rates: <a href="#contact" style="color: var(--text-accent); text-decoration: none;">reach out</a> for a custom quote tailored to your needs.</p>
+    <p class="pricing-note fade-in">Every project is a little different. <a href="#contact">Tell me what you need</a> and I'll send you a real number.</p>
 </section>

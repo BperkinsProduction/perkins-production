@@ -1,35 +1,46 @@
+---
+const needs = ['A new website', 'A refresh of my current site', 'Monthly website care', 'Photos or video', 'Wedding photo or film', 'A 3D tour', 'Not sure yet'];
+const timelines = ['As soon as possible', 'In the next month', 'In the next few months', 'Just looking for now'];
+---
 <!-- Contact -->
 <section id="contact">
-    <div class="section-header fade-in">
-        <h2>Get in Touch</h2>
-        <div class="divider"></div>
-        <p>Questions? Just want to say hello? I'd love to hear from you.</p>
-    </div>
-    <div class="contact-content fade-in">
-        <form class="contact-form" onsubmit="handleContact(event)">
+    <div class="contact-content">
+        <div class="contact-side fade-in">
+            <h2>Tell me what you need</h2>
+            <div class="divider"></div>
+            <p>A few details help me give you a real answer the first time. I read every message myself and get back to you within 24 hours.</p>
+            <div class="contact-info">
+                <div class="contact-info-item">
+                    <div class="label">Call or text</div>
+                    <div class="value"><a href="tel:+12408181955">(240) 818-1955</a></div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="label">Email</div>
+                    <div class="value"><a href="mailto:brice@perkinsproduction.com">brice@perkinsproduction.com</a></div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="label">Based in</div>
+                    <div class="value">Frederick, Maryland</div>
+                </div>
+            </div>
+        </div>
+        <form class="contact-form fade-in" onsubmit="handleContact(event)">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
             <div class="form-row">
-                <label><span class="sr-only">Your name</span><input type="text" name="name" placeholder="Your Name" autocomplete="name" required></label>
-                <label><span class="sr-only">Your email</span><input type="email" name="email" placeholder="Your Email" autocomplete="email" required></label>
+                <label><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+                <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
             </div>
-            <label><span class="sr-only">Subject</span><input type="text" name="subject" placeholder="Subject"></label>
-            <label><span class="sr-only">Your message</span><textarea name="message" placeholder="Your message..." required></textarea></label>
+            <div class="form-row">
+                <label><span>Phone <em>optional</em></span><input type="tel" name="phone" autocomplete="tel"></label>
+                <label><span>Business or website <em>optional</em></span><input type="text" name="business" autocomplete="organization"></label>
+            </div>
+            <div class="form-row">
+                <label><span>What do you need?</span><select name="need" id="contact-need" required><option value="">Pick one</option>{needs.map((n) => <option>{n}</option>)}</select></label>
+                <label><span>When do you need it?</span><select name="timeline"><option value="">Pick one</option>{timelines.map((n) => <option>{n}</option>)}</select></label>
+            </div>
+            <label><span>Tell me a little about it</span><textarea name="message" required></textarea></label>
             <button type="submit">Send Message</button>
             <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
         </form>
-        <div class="contact-info">
-            <div class="contact-info-item">
-                <div class="label">Email</div>
-                <div class="value"><a href="mailto:brice@perkinsproduction.com">brice@perkinsproduction.com</a></div>
-            </div>
-            <div class="contact-info-item">
-                <div class="label">Based In</div>
-                <div class="value">Frederick, MD</div>
-            </div>
-            <div class="contact-info-item">
-                <div class="label">Phone</div>
-                <div class="value"><a href="tel:+12408181955">(240) 818-1955</a></div>
-            </div>
-        </div>
     </div>
 </section>

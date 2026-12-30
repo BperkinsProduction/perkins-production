@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+---
+<BaseLayout title="Page not found | Perkins Production" description="That page isn't here. Head back to the Perkins Production homepage.">
+    <meta slot="head" name="robots" content="noindex">
+    <div class="bg-field" aria-hidden="true"><div class="bg-glow bg-glow-a"></div><div class="bg-glow bg-glow-b"></div><div class="bg-grain"></div></div>
+    <main class="lost">
+        <a href="/" aria-label="Perkins Production home"><Logo id="gG404" compact /></a>
+        <h1>That page isn't here.</h1>
+        <p>The link may be old, or there may be a typo in the address.</p>
+        <div class="hero-btns">
+            <a class="btn btn-solid" href="/">Go to the homepage</a>
+            <a class="btn" href="/#contact">Contact me</a>
+        </div>
+    </main>
+</BaseLayout>

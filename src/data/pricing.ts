@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import cinematicShot from '../assets/mockups/cinematic.png';
+import cinematicShot from '../assets/mockups/cinematic.jpg';
 
 // Pricing tiers, in page order. "groups" are the tabs a card shows under
 // (web, photo, video); a card can sit under more than one.
@@ -150,10 +150,10 @@ export const pricingTiers: PricingTier[] = [
         groups: 'web',
         features: [
             'Up to 5 pages',
-            'Mobile-responsive design',
+            'Looks right on every phone',
             'Contact form',
-            'Basic SEO setup',
-            'Hosting & domain setup',
+            'Set up so Google can find you',
+            'Hosting and domain set up for you',
         ],
         cta: 'Get Started',
     },
@@ -165,31 +165,31 @@ export const pricingTiers: PricingTier[] = [
         featured: true,
         features: [
             'Up to 10 pages',
-            'Custom design & branding',
-            'CMS integration',
-            'Advanced SEO & analytics',
-            '30 days post-launch support',
+            'Custom design to match your brand',
+            'Change your own text and photos anytime',
+            'Deeper Google setup, plus visitor stats',
+            '30 days of support after launch',
         ],
         cta: 'Get Started',
     },
     {
         name: 'Premium',
-        price: '$5,000+',
+        price: '$5,000',
         note: 'starting at',
         groups: 'web',
         features: [
             'Unlimited pages',
-            'E-commerce / booking system',
-            'Custom features & integrations',
-            'Logo & brand identity package',
-            '60 days support & training',
+            'Online store or booking calendar',
+            'Custom features, like live standings',
+            'Logo and brand colors',
+            '60 days of support and training',
         ],
         cta: 'Get Started',
     },
     {
         name: 'Cinematic',
         price: '$7,500',
-        note: 'starting at / photo & film included',
+        note: 'starting at, photo and film included',
         groups: 'web',
         shot: cinematicShot,
         features: [

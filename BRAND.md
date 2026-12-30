@@ -7,6 +7,26 @@ Owner: Brice Perkins, Frederick, Maryland
 Contact: brice@perkinsproduction.com, (240) 818-1955
 Tagline: PHOTO + VIDEO + DESIGN
 
+## Website refresh, December 2026 (read this first)
+
+The homepage moved to bolder, easier type and two light sections. Where this block
+disagrees with the older notes below, this block wins for the website. Documents
+and client paperwork keep the older notes.
+
+- **Headings:** Cormorant Garamond 600, sentence case, left aligned, about 42px on a
+  phone up to 74px on desktop, with a 72px by 3px gold bar beneath. No more thin,
+  widely spaced capitals.
+- **Body:** Cormorant Garamond 500, 19px and up. Supporting text is `#b9bfca` on navy.
+- **Josefin Slab** is only for buttons, the nav, tabs, and film labels: weight 600 or
+  700, letterspacing 1px to 2px.
+- **Nothing on the site goes below 13px.**
+- **Light sections:** add the class `paper` to a section. Ivory `#f4efe6`, navy ink
+  `#14203a`, darker gold `#7d5a1e`. Two on the homepage (What you get, About). Keep it
+  to a couple so the site still reads as midnight navy.
+- **Main button:** solid gold with navy text. Secondary button: gold outline.
+- **Small logo:** `<Logo compact />` in the nav and footer, so PRODUCTION is readable.
+- Section content lines up on one 1180px column (`--wrap`).
+
 ## Colors
 
 Dark, cinematic, warm gold accent. Never a light theme.
