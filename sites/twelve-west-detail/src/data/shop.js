@@ -25,6 +25,7 @@ export const shop = {
   // Drop-off times offered online, and how far ahead people can book.
   // Services listed in fullDay take the whole day, so only the first drop-off is offered.
   schedule: {
+    timeZone: 'America/New_York',
     slots: ['8:00 AM', '10:30 AM', '1:00 PM'],
     fullDay: ['coat-3', 'coat-6', 'coat-life', 'platinum-plus'],
     daysAhead: 14,

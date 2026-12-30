@@ -95,10 +95,12 @@ function signY(t) {
 }
 function preloadSign() {
   const base = sign.dataset.base;
+  // The portable meeting copy carries the sign animation inside its HTML.
+  const embedded = sign.dataset.frames ? JSON.parse(sign.dataset.frames) : null;
   for (let i = 0; i < SIGN_FRAMES; i++) {
     const n = String(i).padStart(2, '0');
-    const im = new Image(); im.src = `${base}s${n}.webp`; signFrames.push(im.src);
-    const tg = new Image(); tg.src = `${base}g${n}.webp`; tagFrames.push(tg.src);
+    const im = new Image(); im.src = embedded?.[i].sign ?? `${base}s${n}.webp`; signFrames.push(im.src);
+    const tg = new Image(); tg.src = embedded?.[i].tag ?? `${base}g${n}.webp`; tagFrames.push(tg.src);
   }
 }
 function updateSign(p, force) {

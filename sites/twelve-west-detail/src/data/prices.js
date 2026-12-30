@@ -66,7 +66,17 @@ export const addons = [
   { id: 'decal', name: 'Decal removal', call: true },
 ];
 
-export const money = (n) => '$' + n.toLocaleString('en-US');
+// Prices in the catalog are dollars. Split and subtract in cents so a $395
+// service yields two $197.50 amounts, in the builder and in the proposal.
+export function splitPrice(dollars) {
+  const cents = Math.round(dollars * 100);
+  const due = Math.round(cents * depositRate);
+  return { deposit: due / 100, balance: (cents - due) / 100 };
+}
+export const money = (n) => '$' + n.toLocaleString('en-US', {
+  minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+  maximumFractionDigits: 2,
+});
 export const coatings = otherServices.filter((s) => s.deposit);
 export const service = (id) => otherServices.find((s) => s.id === id);
 export const addon = (id) => addons.find((a) => a.id === id);

@@ -20,7 +20,7 @@ function tile(p) {
   return a;
 }
 
-fetch(feed.dataset.endpoint)
+if (location.protocol !== 'file:') fetch(feed.dataset.endpoint)
   .then((r) => (r.ok ? r.json() : { photos: [] }))
   .then((d) => {
     if (!d.photos || !d.photos.length) return;

@@ -22,15 +22,15 @@
 <link rel="preload" href="/concepts/twelve-west-detail/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/concepts/twelve-west-detail/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Archivo';font-style:normal;font-weight:500 900;font-stretch:62% 125%;font-display:swap;src:url(/concepts/twelve-west-detail/fonts/archivo-var.woff2) format('woff2');}@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(/concepts/twelve-west-detail/fonts/barlow-400.woff2) format('woff2');}@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(/concepts/twelve-west-detail/fonts/barlow-500.woff2) format('woff2');}@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(/concepts/twelve-west-detail/fonts/barlow-600.woff2) format('woff2');}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/concepts/twelve-west-detail/fonts/jetbrains-mono-500.woff2) format('woff2');}</style>
-<link rel="stylesheet" href="/concepts/twelve-west-detail/_astro/index.D9yjODyW.css"></head>
-<body>
+<link rel="stylesheet" href="/concepts/twelve-west-detail/_astro/index.CzF7b64U.css"></head>
+<body id="top">
 <div class="env" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-  <div class="concept-ribbon">A <b>design concept</b> for Twelve West Detail, prepared by Perkins Production &middot; not the live website &middot; prices and photos are Chad's real ones (from his site and Facebook), the opening film is made from his own Corvette photo, the vehicle size examples are our guess for him to confirm &middot; <a href="/concepts/twelve-west-detail/proposal/" style="color:var(--white);font-weight:600">See the proposal</a></div>
+  <div class="concept-ribbon"><b>Perkins Production preview</b> &middot; Sample sizes and times &middot; No bookings or charges &middot; <a href="/concepts/twelve-west-detail/proposal/" style="color:var(--white);font-weight:600">See the proposal</a></div>
   <header class="top">
   <div class="wrap">
     <a href="#top" aria-label="Twelve West Detail home"><img src="/concepts/twelve-west-detail/img/logo.png" alt="Twelve West Detail"></a>
-    <nav>
+    <nav aria-label="Shop">
       <a href="#packages">Packages</a>
       <a href="#ceramic">Ceramic</a>
       <a href="#work">Our Work</a>
@@ -40,7 +40,7 @@
     </nav>
   </div>
 </header>
-  <section class="scrub-wrap" id="top" aria-label="Twelve West Detail, Walkersville, Maryland">
+  <section class="scrub-wrap" aria-label="Twelve West Detail, Walkersville, Maryland">
   <div class="scrub-stage">
     <div class="poster" aria-hidden="true"></div>
     <video class="film" preload="none" muted playsinline aria-hidden="true" tabindex="-1" data-src="/concepts/twelve-west-detail/film/hero-scrub.mp4" data-poster="/concepts/twelve-west-detail/img/hero-poster.jpg" data-bytes="4930911"></video>
@@ -58,7 +58,7 @@
     </div>
     <div class="band b3" data-band="0.66,1" data-entrance="rise">
       <h2 class="split">Wax is dead.</h2>
-      <p class="sub">Ceramic protection, full details and interior steam cleaning. Every price is on this page.</p>
+      <p class="sub">Hand washes from $85, full details from $215 and ceramic coatings from $775.</p>
       <div class="ctas">
         <a class="btn btn-blue" href="#quote">Build your quote</a>
         <a class="btn btn-ghost" href="tel:+13015147307">Call (301) 514-7307</a>
@@ -82,15 +82,15 @@
   <div class="wrap">
     <span class="label">Walkersville, MD</span>
     <h1>Wax is <span>dead.</span></h1>
-    <p>Ceramic protection, full details and interior steam cleaning. Every price is on this page.</p>
+    <p>Hand washes from $85, full details from $215 and ceramic coatings from $775.</p>
     <div class="ctas">
-      <a class="btn btn-blue" href="#quote">Build your quote</a>
+      <a class="btn btn-blue" href="#packages">Compare packages</a>
       <a class="btn btn-ghost" href="tel:+13015147307">Call (301) 514-7307</a>
     </div>
   </div>
 </section>
 
-<script type="module" src="/concepts/twelve-west-detail/_astro/Hero.astro_astro_type_script_index_0_lang.D88frvVi.js"></script>
+<script type="module" src="/concepts/twelve-west-detail/_astro/Hero.astro_astro_type_script_index_0_lang.C7UF3MUV.js"></script>
   <div class="award">
   <div class="wrap">
     <div class="badge">
@@ -249,126 +249,175 @@
 </section>
 
 <script type="module" src="/concepts/twelve-west-detail/_astro/Ceramic.astro_astro_type_script_index_0_lang.wrpzi2Nk.js"></script>
-  <section id="quote" data-reveal>
+  <section id="quote" aria-labelledby="quote-title">
   <div class="wrap">
-    <span class="label">Build your quote</span>
-    <h2>Your price, then your day.</h2>
-    <p class="lede">Pick your size and service, add any extras, choose an open drop off time, and hold it with half down. No phone tag.</p>
-
-    <form class="builder" id="builder" novalidate>
+    <div class="q-intro">
       <div>
-        <div class="step">
-          <h3><i>1</i>Vehicle size</h3>
-          <div class="choices" id="qSizes"></div>
+        <span class="label">Build your quote</span>
+        <h2 id="quote-title" tabindex="-1">Your price, then your day.</h2>
+        <p>See what’s included and how much you’d put down to hold a time.</p>
+      </div>
+      <button class="sample-car" type="button" id="tryDemo" hidden>
+        <img src="/concepts/twelve-west-detail/img/w/fb-tahoe-480.webp" alt="" width="60" height="48" loading="lazy">
+        <span><small>Sample booking</small>Try a Chevy Tahoe</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+    <noscript>Enable JavaScript for the quote preview or call <a href="tel:+13015147307">(301) 514-7307</a>.</noscript>
+    <form class="builder" id="builder" novalidate autocomplete="off" hidden>
+      <div class="steps" id="steps" tabindex="-1">
+        <div class="step-list" role="group" aria-label="Quote steps">
+          <button type="button" data-stage="0" aria-current="step">
+              <span aria-hidden="true">01</span>Vehicle &amp; service
+            </button><button type="button" data-stage="1">
+              <span aria-hidden="true">02</span>Extras
+            </button><button type="button" data-stage="2">
+              <span aria-hidden="true">03</span>Drop-off
+            </button>
+        </div>
+        <div class="step" data-panel="0">
+          <h3 id="vehicleLabel">What do you drive?</h3>
           <div class="finder">
-            <label for="carFind2">Not sure? Type your car</label>
-            <input type="text" id="carFind2" data-finder placeholder="2019 Chevy Tahoe" autocomplete="off" spellcheck="false">
+            <label class="q-sr" for="carFind2">Search by year, make and model</label>
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.75"></circle><path d="M15 15l6 6"></path></svg>
+            <input type="text" id="carFind2" data-finder placeholder="Try 2019 Chevy Tahoe" autocomplete="off" spellcheck="false">
             <p class="finder-out" aria-live="polite"></p>
           </div>
+          <div class="choices" id="qSizes" role="radiogroup" aria-labelledby="vehicleLabel">
+            <label class="choice">
+                <input type="radio" name="qsize" value="0">
+                <span>
+                  <img src="/concepts/twelve-west-detail/img/w/fb-m3-front-480.webp" alt="" loading="lazy" width="160" height="88">
+                  <b>Small</b><small>Cars and coupes. Civic, Model 3, Corvette</small>
+                </span>
+              </label><label class="choice">
+                <input type="radio" name="qsize" value="1" checked>
+                <span>
+                  <img src="/concepts/twelve-west-detail/img/w/bmw-480.webp" alt="" loading="lazy" width="160" height="88">
+                  <b>Mid</b><small>Small SUVs and crossovers. RAV4, CR-V, BMW X3</small>
+                </span>
+              </label><label class="choice">
+                <input type="radio" name="qsize" value="2">
+                <span>
+                  <img src="/concepts/twelve-west-detail/img/w/fb-tahoe-480.webp" alt="" loading="lazy" width="160" height="88">
+                  <b>Large</b><small>Full size SUVs and half ton trucks. Tahoe, F-150, Range Rover</small>
+                </span>
+              </label><label class="choice">
+                <input type="radio" name="qsize" value="3">
+                <span>
+                  <img src="/concepts/twelve-west-detail/img/w/fb-ram-480.webp" alt="" loading="lazy" width="160" height="88">
+                  <b>XL</b><small>Three row XL, vans and heavy duty. Suburban, Super Duty</small>
+                </span>
+              </label>
+          </div>
+          <h3 id="serviceLabel">Choose your service</h3>
+          <div id="qServices" role="radiogroup" aria-labelledby="serviceLabel"></div>
         </div>
-        <div class="step">
-          <h3><i>2</i>Service</h3>
-          <div id="qServices"></div>
-        </div>
-        <div class="step">
-          <h3><i>3</i>Add ons <small style="font-family:Inter;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:400">(optional)</small></h3>
+        <div class="step" data-panel="1" hidden>
+          <h3>Anything extra? <small>Optional</small></h3>
+          <p class="q-note">Services already in your package are marked as included.</p>
           <div class="addons" id="qAddons"></div>
         </div>
-        <div class="step">
-          <h3><i>4</i>Pick your day and drop off</h3>
-          <div class="days" id="qDays" role="radiogroup" aria-label="Day"></div>
-          <div class="slots" id="qSlots" role="radiogroup" aria-label="Drop off time"></div>
-          <p class="fine" id="slotNote"></p>
-        </div>
-        <div class="step">
-          <h3><i>5</i>Your details</h3>
+        <div class="step" data-panel="2" hidden>
+          <h3 id="dayLabel">Pick a drop-off</h3>
+          <p class="q-note">Sample availability for the next two weeks · Walkersville, MD · Eastern time</p>
+          <div class="days" id="qDays" role="radiogroup" aria-labelledby="dayLabel"></div>
+          <div class="slots" id="qSlots" role="radiogroup" aria-label="Drop-off time"></div>
+          <p class="fine" id="slotNote" aria-live="polite"></p>
+          <h3>Your details</h3>
+          <p class="q-note">Use sample information. This preview keeps everything on this page.</p>
           <div class="fields">
             <label class="f full">Year, make and model
-              <input type="text" id="fCar" placeholder="2021 Ford F-150" autocomplete="off" required>
+              <input type="text" id="fCar" placeholder="2021 Ford F-150" maxlength="90" autocomplete="off" required>
             </label>
             <p class="size-check full" id="sizeCheck" aria-live="polite" hidden></p>
             <label class="f">Your name
-              <input type="text" id="fName" autocomplete="name" required>
+              <input type="text" id="fName" maxlength="72" autocomplete="off" placeholder="Alex Driver" required>
             </label>
             <label class="f">Mobile number
-              <input type="tel" id="fPhone" autocomplete="tel" placeholder="(301) 555-0100" required>
+              <input type="tel" id="fPhone" maxlength="20" autocomplete="off" placeholder="(301) 555-0100" required>
             </label>
-            <label class="f full">Anything Chad should know?
-              <textarea id="fNotes" placeholder="Dog hair in the back seat, kids spilled a milkshake, getting it ready to sell..."></textarea>
+            <label class="f full">Anything Chad should know? <small>Optional</small>
+              <textarea id="fNotes" maxlength="400" placeholder="Dog hair on the back seat, a spill on the floor…"></textarea>
             </label>
             <div class="f full photos">
-              <span>Photos <small>(optional, up to 4)</small></span>
+              <span>Photos <small>Optional · up to 4</small></span>
               <div class="shots" id="shots">
-                <label class="shot-add" for="fPhotos"><span aria-hidden="true">+</span>Add photos</label>
+                <button type="button" class="shot-add" aria-controls="fPhotos"><span aria-hidden="true">+</span>Add photos</button>
               </div>
-              <input type="file" id="fPhotos" accept="image/*" multiple hidden>
-              <p class="fine">Snap the back seat, the scratch, the dog hair. Chad sees it before he confirms your price.</p>
+              <input type="file" id="fPhotos" aria-label="Choose vehicle photos" accept="image/*" multiple hidden>
+              <p class="fine" id="photoNote" aria-live="polite">The photos stay on this device.</p>
             </div>
           </div>
         </div>
       </div>
-
-      <aside class="summary" aria-live="polite">
-        <h3>Your quote</h3>
-        <div class="lines" id="sumLines"></div>
-        <div class="total"><span id="sumLabel">Total</span><b id="sumTotal">$0</b></div>
-        <div class="deposit" id="sumDeposit"></div>
-        <p class="fine" id="sumFine">Final price is confirmed when Chad sees the vehicle. Heavily soiled vehicles may cost more.</p>
-        <button class="btn btn-blue" type="submit" id="sendBtn">Book this appointment</button>
-        <p class="err" id="err" role="alert"></p>
+      <aside class="summary" id="quoteSummary" tabindex="-1" aria-labelledby="summaryLabel">
+        <div class="summary-head"><h3 id="summaryLabel">Your quote</h3><span class="q-tag">Preview</span></div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="lines" id="sumLines"></div>
+          <div class="total"><span id="sumLabel">Total</span><b id="sumTotal"></b></div>
+          <div class="deposit" id="sumDeposit"></div>
+        </div>
+        <div class="q-date" id="sumTime" hidden></div>
+        <p class="fine" id="sumFine">Chad confirms the price after seeing the vehicle. Heavy soiling may cost extra.</p>
+        <button class="btn btn-blue" type="submit" id="sendBtn">Choose extras</button>
+        <button class="q-back" type="button" id="stepBack" hidden>← Back</button>
+        <p class="q-status">No reservation, charge or text will be made.</p>
       </aside>
     </form>
 
-    <div class="checkout" id="checkout" hidden>
-      <div class="preview-flag"><b>PREVIEW ONLY, NO CARD IS CHARGED.</b> On the real site, Square's secure card checkout opens here. This demo never asks for card details.</div>
+    <div class="checkout" id="checkout" tabindex="-1" hidden>
       <div class="co-card">
-        <span class="label">Hold your day</span>
+        <div class="summary-head"><span class="label" id="coTitle">Review your drop-off</span><span class="q-tag">Preview</span></div>
         <h3 id="coHead"></h3>
+        <p id="coWhen"></p>
         <div class="lines" id="coLines"></div>
-        <div class="co-split">
-          <div><span>Due today, 50%</span><b id="coNow"></b></div>
-          <div><span id="coLaterLabel">Due at pickup</span><b id="coLater"></b></div>
+        <div class="total"><span id="coLabel"></span><b id="coTotal"></b></div>
+        <div class="co-split" id="coSplit">
+          <div><span>50% deposit</span><b id="coNow"></b></div>
+          <div><span id="coLaterLabel">At pickup</span><b id="coLater"></b></div>
         </div>
+        <p class="q-note" id="coNote"></p>
         <div class="co-actions">
-          <button class="btn btn-blue" type="button" id="payBtn">Pay deposit</button>
-          <button class="btn btn-ghost" type="button" id="coBack">Change something</button>
+          <button class="btn btn-blue" type="button" id="payBtn">Preview booking</button>
+          <button class="btn btn-ghost" type="button" id="coBack">Edit details</button>
         </div>
-        <p class="fine">Card payments run through Square. Chad gets the booking and the deposit at the same time.</p>
+        <p class="q-status">Simulation only. No card, payment, reservation or text.</p>
       </div>
     </div>
 
-    <div class="result" id="result">
-      <div class="preview-flag"><b>PREVIEW ONLY, NOTHING WAS SENT OR CHARGED.</b> This is a design concept. On the real site the booking and the deposit go straight to Chad, and the time slot is taken off the calendar.</div>
+    <div class="result" id="result" tabindex="-1" hidden>
+      <div class="preview-flag" role="status">Preview complete. Nothing was booked, sent or charged.</div>
       <div class="result-grid">
         <div class="result-card">
-          <h3>What you'd see</h3>
-          <p style="margin-top:0;color:var(--white);font-size:1.15rem;font-family:Archivo;font-weight:800" id="rHead"></p>
+          <h3 id="rTitle">Booking preview</h3>
+          <p id="rHead"></p>
           <div class="lines" id="rLines"></div>
-          <div class="total"><span id="rLabel">Total</span><b id="rTotal"></b></div>
+          <div class="total"><span id="rLabel"></span><b id="rTotal"></b></div>
           <p class="fine" id="rNext"></p>
-          <a class="btn btn-blue" id="calBtn" href="#" download="twelve-west-detail.ics" style="width:100%;margin-top:8px" hidden>Add drop off to my calendar</a>
-          <button class="btn btn-ghost" type="button" id="againBtn" style="width:100%;margin-top:8px">Start another quote</button>
+          <button class="btn btn-blue" id="editBtn" type="button">Edit quote</button>
+          <button class="btn btn-ghost" type="button" id="againBtn">Start another quote</button>
         </div>
         <div class="result-card">
-          <h3>What lands on Chad's phone</h3>
+          <h3>What Chad would see</h3>
           <div class="phone">
-            <div class="who">New booking &middot; twelvewestdetail.com</div>
+            <div class="who" id="rStatus"></div>
             <div class="bubble" id="rText"></div>
             <div class="bubble me" id="rReply"></div>
           </div>
-          <p class="fine">The booking arrives already paid for: the vehicle, the service, the price, the day and the time, with half the money in. No back and forth.</p>
+          <p class="fine" id="rHelp"></p>
         </div>
         <div class="result-card texts">
-          <h3>Texts your customer gets, on their own</h3>
+          <h3>Sample customer texts</h3>
           <ol class="timeline" id="rTexts"></ol>
-          <p class="fine">Sent automatically from the shop's number. Chad only taps one button: "Ready."</p>
+          <p class="fine">These examples stay on this page. A return visit reminder would go only to customers who ask for it.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<script type="module" src="/concepts/twelve-west-detail/_astro/Quote.astro_astro_type_script_index_0_lang.CrdPUAfF.js"></script>
+<script type="module" src="/concepts/twelve-west-detail/_astro/Quote.astro_astro_type_script_index_0_lang.DR_dcQfE.js"></script>
   <section id="work" data-reveal>
   <div class="wrap">
     <span class="label">Out of the bay</span>
@@ -444,7 +493,7 @@
   <button class="vbtn vnext" type="button" aria-label="Next photo" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 </dialog>
 
-<script type="module">var e=document.getElementById(`fbFeed`),t=document.getElementById(`fbGrid`),n=e=>e>=8?8:e>=4?4:e;function r(t){let n=document.createElement(`a`);n.href=t.link||e.dataset.page,n.target=`_blank`,n.rel=`noopener`;let r=document.createElement(`img`);return r.src=t.src,r.alt=t.alt,r.loading=`lazy`,r.width=t.width,r.height=t.height,n.appendChild(r),n}fetch(e.dataset.endpoint).then(e=>e.ok?e.json():{photos:[]}).then(i=>{i.photos&&i.photos.length&&(i.photos.slice(0,n(i.photos.length)).forEach(e=>t.appendChild(r(e))),e.hidden=!1)}).catch(()=>{});var i=document.getElementById(`viewer`);if(i&&i.showModal){let e=JSON.parse(i.dataset.photos),t=i.querySelector(`img`),n=i.querySelector(`figcaption b`),r=i.querySelector(`.vcount`),a=0,o=null,s=t=>{let n=new Image;n.src=e[(t+e.length)%e.length].src};function c(i,o=0){a=(i+e.length)%e.length;let c=e[a];t.classList.remove(`from-l`,`from-r`),t.offsetWidth,o&&t.classList.add(o>0?`from-r`:`from-l`),t.src=c.src,t.alt=c.alt,n.textContent=c.caption,r.textContent=`${a+1} / ${e.length}`,s(a+1),s(a-1)}function l(e,t){o=t,c(e),i.showModal(),document.documentElement.classList.add(`viewing`)}i.addEventListener(`close`,()=>{document.documentElement.classList.remove(`viewing`),o&&o.focus({preventScroll:!0})}),document.querySelectorAll(`[data-view]`).forEach(e=>e.addEventListener(`click`,()=>l(+e.dataset.view,e))),i.querySelectorAll(`[data-step]`).forEach(e=>e.addEventListener(`click`,()=>c(a+ +e.dataset.step,+e.dataset.step))),i.querySelector(`[data-close]`).addEventListener(`click`,()=>i.close()),i.addEventListener(`click`,e=>{(e.target===i||e.target.tagName===`FIGURE`)&&i.close()}),i.addEventListener(`keydown`,e=>{e.key===`ArrowRight`&&(e.preventDefault(),c(a+1,1)),e.key===`ArrowLeft`&&(e.preventDefault(),c(a-1,-1))});let u=null,d=0;i.addEventListener(`pointerdown`,e=>{u=e.clientX,d=e.clientY}),i.addEventListener(`pointerup`,e=>{if(u===null)return;let t=e.clientX-u,n=e.clientY-d;u=null,Math.abs(t)>50&&Math.abs(t)>Math.abs(n)*1.4&&c(a+(t<0?1:-1),t<0?1:-1)})}</script>
+<script type="module">var e=document.getElementById(`fbFeed`),t=document.getElementById(`fbGrid`),n=e=>e>=8?8:e>=4?4:e;function r(t){let n=document.createElement(`a`);n.href=t.link||e.dataset.page,n.target=`_blank`,n.rel=`noopener`;let r=document.createElement(`img`);return r.src=t.src,r.alt=t.alt,r.loading=`lazy`,r.width=t.width,r.height=t.height,n.appendChild(r),n}location.protocol!==`file:`&&fetch(e.dataset.endpoint).then(e=>e.ok?e.json():{photos:[]}).then(i=>{i.photos&&i.photos.length&&(i.photos.slice(0,n(i.photos.length)).forEach(e=>t.appendChild(r(e))),e.hidden=!1)}).catch(()=>{});var i=document.getElementById(`viewer`);if(i&&i.showModal){let e=JSON.parse(i.dataset.photos),t=i.querySelector(`img`),n=i.querySelector(`figcaption b`),r=i.querySelector(`.vcount`),a=0,o=null,s=t=>{let n=new Image;n.src=e[(t+e.length)%e.length].src};function c(i,o=0){a=(i+e.length)%e.length;let c=e[a];t.classList.remove(`from-l`,`from-r`),t.offsetWidth,o&&t.classList.add(o>0?`from-r`:`from-l`),t.src=c.src,t.alt=c.alt,n.textContent=c.caption,r.textContent=`${a+1} / ${e.length}`,s(a+1),s(a-1)}function l(e,t){o=t,c(e),i.showModal(),document.documentElement.classList.add(`viewing`)}i.addEventListener(`close`,()=>{document.documentElement.classList.remove(`viewing`),o&&o.focus({preventScroll:!0})}),document.querySelectorAll(`[data-view]`).forEach(e=>e.addEventListener(`click`,()=>l(+e.dataset.view,e))),i.querySelectorAll(`[data-step]`).forEach(e=>e.addEventListener(`click`,()=>c(a+ +e.dataset.step,+e.dataset.step))),i.querySelector(`[data-close]`).addEventListener(`click`,()=>i.close()),i.addEventListener(`click`,e=>{(e.target===i||e.target.tagName===`FIGURE`)&&i.close()}),i.addEventListener(`keydown`,e=>{e.key===`ArrowRight`&&(e.preventDefault(),c(a+1,1)),e.key===`ArrowLeft`&&(e.preventDefault(),c(a-1,-1))});let u=null,d=0;i.addEventListener(`pointerdown`,e=>{u=e.clientX,d=e.clientY}),i.addEventListener(`pointerup`,e=>{if(u===null)return;let t=e.clientX-u,n=e.clientY-d;u=null,Math.abs(t)>50&&Math.abs(t)>Math.abs(n)*1.4&&c(a+(t<0?1:-1),t<0?1:-1)})}</script>
   <section style="padding-top:0" data-reveal>
   <div class="wrap">
     <div class="specialty">
@@ -507,6 +556,10 @@
   <div class="mbar">
   <a class="btn btn-ghost" href="tel:+13015147307">Call</a>
   <a class="btn btn-blue" href="#quote">Build your quote</a>
+  <button type="button" id="dockTotal" aria-label="See your quote breakdown">
+    <span id="dockHint">Quote</span><b id="dockValue"></b>
+  </button>
+  <button type="button" class="btn btn-blue" id="dockNext">Extras →</button>
 </div>
 
 <script type="module">var e=document.querySelectorAll(`[data-reveal]`),t=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&(e.target.classList.add(`in`),t.unobserve(e.target),setTimeout(()=>e.target.classList.add(`settled`),1400))})},{rootMargin:`0px 0px -12% 0px`,threshold:.08});e.forEach(e=>t.observe(e)),document.addEventListener(`visibilitychange`,()=>document.body.classList.toggle(`paused`,document.hidden));</script><!-- Visit counts (Vercel Web Analytics): anonymous page views, no cookies -->

@@ -1,121 +1,155 @@
 ---
-import { depositRate } from '../data/prices.js';
+import { depositRate, sizes, defaultSize } from '../data/prices.js';
 import { shop } from '../data/shop.js';
+import { img } from '../lib/paths.js';
 const pct = depositRate * 100;
+const examples = ['fb-m3-front', 'bmw', 'fb-tahoe', 'fb-ram'];
+const stages = ['Vehicle & service', 'Extras', 'Drop-off'];
 ---
-<section id="quote" data-reveal>
+<section id="quote" aria-labelledby="quote-title">
   <div class="wrap">
-    <span class="label">Build your quote</span>
-    <h2>Your price, then your day.</h2>
-    <p class="lede">Pick your size and service, add any extras, choose an open drop off time, and hold it with half down. No phone tag.</p>
-
-    <form class="builder" id="builder" novalidate>
+    <div class="q-intro">
       <div>
-        <div class="step">
-          <h3><i>1</i>Vehicle size</h3>
-          <div class="choices" id="qSizes"></div>
+        <span class="label">Build your quote</span>
+        <h2 id="quote-title" tabindex="-1">Your price, then your day.</h2>
+        <p>See what’s included and how much you’d put down to hold a time.</p>
+      </div>
+      <button class="sample-car" type="button" id="tryDemo" hidden>
+        <img src={img("w/fb-tahoe-480.webp")} alt="" width="60" height="48" loading="lazy">
+        <span><small>Sample booking</small>Try a Chevy Tahoe</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+    <noscript>Enable JavaScript for the quote preview or call <a href={shop.phoneHref}>{shop.phone}</a>.</noscript>
+    <form class="builder" id="builder" novalidate autocomplete="off" hidden>
+      <div class="steps" id="steps" tabindex="-1">
+        <div class="step-list" role="group" aria-label="Quote steps">
+          {stages.map((stage, n) => (
+            <button type="button" data-stage={n} aria-current={n === 0 ? 'step' : undefined}>
+              <span aria-hidden="true">0{n + 1}</span>{stage}
+            </button>
+          ))}
+        </div>
+        <div class="step" data-panel="0">
+          <h3 id="vehicleLabel">What do you drive?</h3>
           <div class="finder">
-            <label for="carFind2">Not sure? Type your car</label>
-            <input type="text" id="carFind2" data-finder placeholder="2019 Chevy Tahoe" autocomplete="off" spellcheck="false">
+            <label class="q-sr" for="carFind2">Search by year, make and model</label>
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.75"></circle><path d="M15 15l6 6"></path></svg>
+            <input type="text" id="carFind2" data-finder placeholder="Try 2019 Chevy Tahoe" autocomplete="off" spellcheck="false">
             <p class="finder-out" aria-live="polite"></p>
           </div>
+          <div class="choices" id="qSizes" role="radiogroup" aria-labelledby="vehicleLabel">
+            {sizes.map((s, i) => (
+              <label class="choice">
+                <input type="radio" name="qsize" value={i} checked={i === defaultSize}>
+                <span>
+                  <img src={img("w/" + examples[i] + "-480.webp")} alt="" loading="lazy" width="160" height="88">
+                  <b>{s.name}</b><small>{s.examples}</small>
+                </span>
+              </label>
+            ))}
+          </div>
+          <h3 id="serviceLabel">Choose your service</h3>
+          <div id="qServices" role="radiogroup" aria-labelledby="serviceLabel"></div>
         </div>
-        <div class="step">
-          <h3><i>2</i>Service</h3>
-          <div id="qServices"></div>
-        </div>
-        <div class="step">
-          <h3><i>3</i>Add ons <small style="font-family:Inter;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:400">(optional)</small></h3>
+        <div class="step" data-panel="1" hidden>
+          <h3>Anything extra? <small>Optional</small></h3>
+          <p class="q-note">Services already in your package are marked as included.</p>
           <div class="addons" id="qAddons"></div>
         </div>
-        <div class="step">
-          <h3><i>4</i>Pick your day and drop off</h3>
-          <div class="days" id="qDays" role="radiogroup" aria-label="Day"></div>
-          <div class="slots" id="qSlots" role="radiogroup" aria-label="Drop off time"></div>
-          <p class="fine" id="slotNote"></p>
-        </div>
-        <div class="step">
-          <h3><i>5</i>Your details</h3>
+        <div class="step" data-panel="2" hidden>
+          <h3 id="dayLabel">Pick a drop-off</h3>
+          <p class="q-note">Sample availability for the next two weeks · Walkersville, MD · Eastern time</p>
+          <div class="days" id="qDays" role="radiogroup" aria-labelledby="dayLabel"></div>
+          <div class="slots" id="qSlots" role="radiogroup" aria-label="Drop-off time"></div>
+          <p class="fine" id="slotNote" aria-live="polite"></p>
+          <h3>Your details</h3>
+          <p class="q-note">Use sample information. This preview keeps everything on this page.</p>
           <div class="fields">
             <label class="f full">Year, make and model
-              <input type="text" id="fCar" placeholder="2021 Ford F-150" autocomplete="off" required>
+              <input type="text" id="fCar" placeholder="2021 Ford F-150" maxlength="90" autocomplete="off" required>
             </label>
             <p class="size-check full" id="sizeCheck" aria-live="polite" hidden></p>
             <label class="f">Your name
-              <input type="text" id="fName" autocomplete="name" required>
+              <input type="text" id="fName" maxlength="72" autocomplete="off" placeholder="Alex Driver" required>
             </label>
             <label class="f">Mobile number
-              <input type="tel" id="fPhone" autocomplete="tel" placeholder="(301) 555-0100" required>
+              <input type="tel" id="fPhone" maxlength="20" autocomplete="off" placeholder="(301) 555-0100" required>
             </label>
-            <label class="f full">Anything Chad should know?
-              <textarea id="fNotes" placeholder="Dog hair in the back seat, kids spilled a milkshake, getting it ready to sell..."></textarea>
+            <label class="f full">Anything {shop.owner} should know? <small>Optional</small>
+              <textarea id="fNotes" maxlength="400" placeholder="Dog hair on the back seat, a spill on the floor…"></textarea>
             </label>
             <div class="f full photos">
-              <span>Photos <small>(optional, up to 4)</small></span>
+              <span>Photos <small>Optional · up to 4</small></span>
               <div class="shots" id="shots">
-                <label class="shot-add" for="fPhotos"><span aria-hidden="true">+</span>Add photos</label>
+                <button type="button" class="shot-add" aria-controls="fPhotos"><span aria-hidden="true">+</span>Add photos</button>
               </div>
-              <input type="file" id="fPhotos" accept="image/*" multiple hidden>
-              <p class="fine">Snap the back seat, the scratch, the dog hair. {shop.owner} sees it before he confirms your price.</p>
+              <input type="file" id="fPhotos" aria-label="Choose vehicle photos" accept="image/*" multiple hidden>
+              <p class="fine" id="photoNote" aria-live="polite">The photos stay on this device.</p>
             </div>
           </div>
         </div>
       </div>
-
-      <aside class="summary" aria-live="polite">
-        <h3>Your quote</h3>
-        <div class="lines" id="sumLines"></div>
-        <div class="total"><span id="sumLabel">Total</span><b id="sumTotal">$0</b></div>
-        <div class="deposit" id="sumDeposit"></div>
-        <p class="fine" id="sumFine">Final price is confirmed when Chad sees the vehicle. Heavily soiled vehicles may cost more.</p>
-        <button class="btn btn-blue" type="submit" id="sendBtn">Book this appointment</button>
-        <p class="err" id="err" role="alert"></p>
+      <aside class="summary" id="quoteSummary" tabindex="-1" aria-labelledby="summaryLabel">
+        <div class="summary-head"><h3 id="summaryLabel">Your quote</h3><span class="q-tag">Preview</span></div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="lines" id="sumLines"></div>
+          <div class="total"><span id="sumLabel">Total</span><b id="sumTotal"></b></div>
+          <div class="deposit" id="sumDeposit"></div>
+        </div>
+        <div class="q-date" id="sumTime" hidden></div>
+        <p class="fine" id="sumFine">Chad confirms the price after seeing the vehicle. Heavy soiling may cost extra.</p>
+        <button class="btn btn-blue" type="submit" id="sendBtn">Choose extras</button>
+        <button class="q-back" type="button" id="stepBack" hidden>← Back</button>
+        <p class="q-status">No reservation, charge or text will be made.</p>
       </aside>
     </form>
 
-    <div class="checkout" id="checkout" hidden>
-      <div class="preview-flag"><b>PREVIEW ONLY, NO CARD IS CHARGED.</b> On the real site, Square's secure card checkout opens here. This demo never asks for card details.</div>
+    <div class="checkout" id="checkout" tabindex="-1" hidden>
       <div class="co-card">
-        <span class="label">Hold your day</span>
+        <div class="summary-head"><span class="label" id="coTitle">Review your drop-off</span><span class="q-tag">Preview</span></div>
         <h3 id="coHead"></h3>
+        <p id="coWhen"></p>
         <div class="lines" id="coLines"></div>
-        <div class="co-split">
-          <div><span>Due today, {pct}%</span><b id="coNow"></b></div>
-          <div><span id="coLaterLabel">Due at pickup</span><b id="coLater"></b></div>
+        <div class="total"><span id="coLabel"></span><b id="coTotal"></b></div>
+        <div class="co-split" id="coSplit">
+          <div><span>{pct}% deposit</span><b id="coNow"></b></div>
+          <div><span id="coLaterLabel">At pickup</span><b id="coLater"></b></div>
         </div>
+        <p class="q-note" id="coNote"></p>
         <div class="co-actions">
-          <button class="btn btn-blue" type="button" id="payBtn">Pay deposit</button>
-          <button class="btn btn-ghost" type="button" id="coBack">Change something</button>
+          <button class="btn btn-blue" type="button" id="payBtn">Preview booking</button>
+          <button class="btn btn-ghost" type="button" id="coBack">Edit details</button>
         </div>
-        <p class="fine">Card payments run through Square. Chad gets the booking and the deposit at the same time.</p>
+        <p class="q-status">Simulation only. No card, payment, reservation or text.</p>
       </div>
     </div>
 
-    <div class="result" id="result">
-      <div class="preview-flag"><b>PREVIEW ONLY, NOTHING WAS SENT OR CHARGED.</b> This is a design concept. On the real site the booking and the deposit go straight to Chad, and the time slot is taken off the calendar.</div>
+    <div class="result" id="result" tabindex="-1" hidden>
+      <div class="preview-flag" role="status">Preview complete. Nothing was booked, sent or charged.</div>
       <div class="result-grid">
         <div class="result-card">
-          <h3>What you'd see</h3>
-          <p style="margin-top:0;color:var(--white);font-size:1.15rem;font-family:Archivo;font-weight:800" id="rHead"></p>
+          <h3 id="rTitle">Booking preview</h3>
+          <p id="rHead"></p>
           <div class="lines" id="rLines"></div>
-          <div class="total"><span id="rLabel">Total</span><b id="rTotal"></b></div>
+          <div class="total"><span id="rLabel"></span><b id="rTotal"></b></div>
           <p class="fine" id="rNext"></p>
-          <a class="btn btn-blue" id="calBtn" href="#" download="twelve-west-detail.ics" style="width:100%;margin-top:8px" hidden>Add drop off to my calendar</a>
-          <button class="btn btn-ghost" type="button" id="againBtn" style="width:100%;margin-top:8px">Start another quote</button>
+          <button class="btn btn-blue" id="editBtn" type="button">Edit quote</button>
+          <button class="btn btn-ghost" type="button" id="againBtn">Start another quote</button>
         </div>
         <div class="result-card">
-          <h3>What lands on Chad's phone</h3>
+          <h3>What {shop.owner} would see</h3>
           <div class="phone">
-            <div class="who">New booking &middot; twelvewestdetail.com</div>
+            <div class="who" id="rStatus"></div>
             <div class="bubble" id="rText"></div>
             <div class="bubble me" id="rReply"></div>
           </div>
-          <p class="fine">The booking arrives already paid for: the vehicle, the service, the price, the day and the time, with half the money in. No back and forth.</p>
+          <p class="fine" id="rHelp"></p>
         </div>
         <div class="result-card texts">
-          <h3>Texts your customer gets, on their own</h3>
+          <h3>Sample customer texts</h3>
           <ol class="timeline" id="rTexts"></ol>
-          <p class="fine">Sent automatically from the shop's number. {shop.owner} only taps one button: "Ready."</p>
+          <p class="fine">These examples stay on this page. A return visit reminder would go only to customers who ask for it.</p>
         </div>
       </div>
     </div>

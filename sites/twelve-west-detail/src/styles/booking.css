@@ -1,0 +1,176 @@
+/* The same four vehicle categories and blue shop controls as the price list. */
+#quote { padding-block: clamp(44px, 5vw, 82px); }
+#quote [hidden] { display: none !important; }
+#quote :is(#quote-title, #steps, #quoteSummary, #checkout, #result) { scroll-margin-top: 20px; outline: none; }
+#quote button, #quote summary { touch-action: manipulation; }
+#quote button:focus-visible, #quote summary:focus-visible, .mbar button:focus-visible {
+  outline: 2px solid var(--blue); outline-offset: 3px;
+}
+#quote .q-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.q-intro { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+.q-intro p { margin: 0; color: #adbdc9; line-height: 1.4; }
+#quote-title { font-size: clamp(1.75rem, 3.5vw, 2.65rem); }
+.sample-car {
+  display: flex; align-items: center; gap: 14px; color: var(--white); background: #0e1a24;
+  border: 1px solid #29475c; border-radius: 12px; padding: 9px 16px 9px 9px;
+  cursor: pointer; font: 600 1rem/1.45 var(--body); text-align: left; flex-shrink: 0;
+}
+.sample-car:hover { border-color: var(--blue); background: #142633; }
+.sample-car img { object-fit: cover; border-radius: 6px; }
+.sample-car small, .q-tag, #dockHint {
+  display: block; font: 500 .66rem/1.6 var(--mono); letter-spacing: .1em;
+  color: #67c8f9; text-transform: uppercase;
+}
+.sample-car > span:last-child { color: var(--blue); font-size: 1.25rem; margin-left: 8px; }
+#quote .builder { grid-template-columns: minmax(0, 1.7fr) minmax(346px, 1fr); gap: clamp(18px, 2.6vw, 38px); }
+.steps { background: var(--panel); border: 1px solid #27313c; border-radius: 16px; }
+.step-list { display: grid; grid-template-columns: 1.35fr 1fr 1fr; border-bottom: 1px solid #2b3540; }
+.step-list button {
+  display: flex; align-items: center; justify-content: center; gap: 11px;
+  color: #a2afbd; background: transparent; font: 600 1rem/1.25 var(--body);
+  cursor: pointer; padding: 17px 4px; border: 0; position: relative;
+}
+.step-list button span { font: 500 .78rem/1.25 var(--mono); color: #8b9aa8; }
+.step-list button:hover, .step-list button[aria-current] { color: var(--white); }
+.step-list button[aria-current] span { color: var(--blue); }
+.step-list button[aria-current]::after {
+  content: ""; position: absolute; height: 2px; background: var(--blue);
+  box-shadow: 0 0 10px #1ea7ee55; left: 12px; right: 12px; bottom: -1px;
+}
+#quote .step { margin: 0; border: none; padding: clamp(16px, 2.1vw, 28px); }
+#quote .step h3 { font-size: 1.1rem; line-height: 1.25; letter-spacing: -.01em; text-transform: none; }
+#quote .step h3:not(:first-child) { margin-top: 25px; }
+#quote .step h3 small { color: var(--muted); font: 500 .8rem var(--body); }
+#quote .finder { position: relative; margin: 0 0 14px; gap: 4px; }
+#quote .finder svg { color: #91a4b5; position: absolute; top: 14px; left: 14px; pointer-events: none; }
+#quote .finder input { width: 100%; flex: 1 0 100%; height: 46px; padding: 0 14px 0 42px; }
+#quote input::placeholder, #quote textarea::placeholder { color: #9baaba; opacity: 1; }
+#quote .finder-out:empty { display: none; }
+#quote .finder-out.hit { color: #71ceff; }
+#qSizes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+#qSizes .choice span { padding: 0 0 12px; overflow: hidden; }
+#qSizes img { width: 100%; height: clamp(64px, 7vw, 94px); object-fit: cover; object-position: center 49%; }
+#qSizes b, #qSizes small { display: block; padding-inline: 11px; }
+#qSizes b { font: 700 .95rem var(--display); margin: 11px 0 4px; }
+#qSizes small { font: 500 .78rem/1.35 var(--body); color: #afbbc6; }
+#qSizes input:checked + span::after {
+  content: "✓"; background: var(--blue); color: #06131c; font: bold 14px/22px var(--body);
+  text-align: center; width: 22px; height: 22px; border-radius: 50%;
+  position: absolute; right: 7px; top: 7px; box-shadow: 0 1px 6px #0007;
+}
+#qServices .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#qServices .choice span { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; }
+#qServices b { font-size: .94rem; }
+#qServices small { color: #b5c4d0; font-size: .76rem; text-align: right; }
+#quote .choice input:checked + span { border-color: #38b6fc; background: #0c2232; }
+#quote .choice input:checked + span b, #qServices .choice input:checked + span small { color: #72d0ff; }
+#quote .choice:hover span, #quote .addon:hover:not(.incl) { border-color: #59798a; }
+#qOthers { margin-top: 12px; }
+#qOthers summary { color: #80d3ff; font: 600 .98rem/1.4 var(--body); cursor: pointer; padding: 8px 0; }
+#quote .q-note { font-size: .96rem; line-height: 1.4; color: #b8c4cf; margin: -6px 0 18px; }
+#quote .addons { gap: 10px; }
+#quote .addon { min-height: 60px; font-size: .93rem; }
+#quote .addon small { margin-top: 3px; color: #aebdcc; }
+#quote .addon.incl { opacity: 1; background: #101f21; border-color: #28403d; }
+#quote .addon.incl small { color: #7bddbd; }
+#quote .addon.incl::before { content: '✓'; color: #7bddbd; width: 18px; }
+#quote .addon.incl input { display: none; }
+#quote .addon select { padding: 6px 4px; font-size: 1rem; }
+#quote .days { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-flow: row; gap: 7px; overflow: visible; }
+#quote .day { padding: 9px 0; gap: 2px; min-width: 0; }
+#quote .day small { color: #b4c0cd; }
+#quote .day[aria-checked=true] { background: #0c293e; }
+#quote .day[aria-checked=true] b { color: #6ccaff; }
+#quote .day:disabled { text-decoration: line-through; }
+#quote .slot { justify-content: center; }
+#quote .slot:only-child { grid-column: 1 / -1; }
+#quote .fields { gap: 14px; }
+#quote label.f, #quote .photos > span { color: #b1c2d0; font-size: .9rem; }
+#quote .shot-add { font-family: var(--body); }
+#quote .shot button { width: 30px; height: 30px; font-size: 1.1rem; }
+#quote .step-err { margin: 2px 0 6px; }
+#quote .summary { background: linear-gradient(148deg, #122434, #10171e 62%); padding: clamp(19px, 2.1vw, 30px); }
+.summary-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+#quote .summary-head > * { margin: 0; }
+.q-tag { border: 1px solid #315162; color: #9bddfa; border-radius: 5px; padding: 2px 8px; }
+#quote .lines { min-height: 0; }
+#quote .lines .row { font-size: .98rem; line-height: 1.38; padding-block: 9px; }
+#quote .lines .row span:last-child { font-size: .84rem; }
+#quote .total { padding-top: 20px; align-items: center; flex-wrap: wrap; gap: 8px; }
+#quote .total b { font-variant-numeric: tabular-nums; font-size: clamp(1.9rem, 2.75vw, 2.4rem); }
+#quote .deposit.show { display: flex; gap: 12px; border: 1px solid #1c4863; padding: 14px; background: #081b29; }
+#quote .deposit > div { flex: 1; }
+#quote .deposit > div + div { border-left: 1px solid #20445c; padding-left: 14px; }
+#quote .deposit span, #quote .deposit b { display: block; }
+#quote .deposit span { color: #bfd1de; font-size: .84rem; }
+#quote .deposit b { color: var(--white); font: 750 1.18rem/1.4 var(--display); font-variant-numeric: tabular-nums; }
+#quote .deposit > div:first-child b { color: #67c8f9; }
+#quote .fine { font: 400 .91rem/1.46 var(--body); color: #aebbc6; }
+#quote .summary .fine { margin-block: 16px 22px; }
+#quote .btn { font-size: .8rem; letter-spacing: .06em; min-height: 46px; padding: 14px 18px; }
+#quote .q-status { font: 400 .83rem/1.35 var(--body); color: #aabcca; text-align: center; margin: 13px 0 0; }
+.q-date { color: #99d8f6; margin-top: 14px; font-weight: 500; }
+.q-back { display: block; margin: 8px auto 0; border: none; background: none; color: var(--white); cursor: pointer; font: 500 1rem/1.4 var(--body); padding: 6px 20px; }
+#coHead, #rHead { color: var(--white); font: 800 clamp(1.1rem, 3.4vw, 1.55rem)/1.2 var(--display); overflow-wrap: anywhere; margin: 14px 0 6px; }
+#coWhen { color: #b7d8ec; font: 500 1rem/1.4 var(--body); margin: 0 0 12px; }
+#quote .co-split b { font-variant-numeric: tabular-nums; font-size: clamp(1.22rem, 4vw, 1.65rem); }
+#quote #coNote { margin: 18px 0; }
+#quote .co-actions .btn { flex: 1 0 auto; }
+#quote .result { max-width: 900px; }
+#quote .result-card, #quote .timeline li, #quote .bubble { min-width: 0; overflow-wrap: anywhere; }
+#quote .result-card .btn { width: 100%; margin-top: 10px; }
+#quote .timeline:has(li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+#quote .preview-flag { color: #bcdef1; background: #0e2230; border-color: #204c68; }
+.mbar button { display: none; }
+@media (max-width: 960px) {
+  #quote .builder { grid-template-columns: minmax(0, 1fr); }
+  #quote .summary { position: static; }
+  .q-intro { flex-wrap: wrap; gap: 14px; }
+}
+@media (max-width: 760px) {
+  .mbar.quoting a { display: none; }
+  .mbar.quoting button { display: inline-flex; }
+  #dockTotal { background: none; border: none; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; padding: 0; }
+  #dockValue { color: var(--white); font: 800 1.05rem/1.35 var(--display); font-variant-numeric: tabular-nums; }
+  #dockHint { font-size: .6rem; }
+  #quote input, #quote button, #quote summary { scroll-margin-bottom: 96px; }
+  #quote .q-intro p { font-size: .98rem; }
+  .sample-car { padding: 6px 12px 6px 6px; gap: 10px; }
+  .sample-car img { height: 42px; width: 56px; }
+  #qSizes { grid-template-columns: 1fr 1fr; gap: 8px; }
+  #qSizes img { height: clamp(57px, 21vw, 110px); }
+  #quote .step-list button { flex-direction: column; gap: 4px; font-size: .89rem; }
+  #quote .step-list button span { font-size: .7rem; }
+  #quote .step-list button[aria-current]::after { left: 6px; right: 6px; }
+  #quote .step h3 { font-size: 1rem; }
+  #quote .co-actions .btn { flex-basis: 100%; }
+  #quote .co-split div { padding: 11px; }
+  #quote .co-split span { font-size: .62rem; letter-spacing: .03em; }
+  #quote .co-card { padding: 18px; }
+  #quote .summary .lines .row { font-size: .93rem; }
+}
+@media (max-width: 540px) {
+  #qServices .choices, #quote .timeline:has(li:nth-child(2):last-child) { grid-template-columns: 1fr; }
+  #quote .days { gap: 4px; }
+  #quote .day small { font-size: .59rem; letter-spacing: 0; }
+  #quote .day b { font-size: 1.06rem; }
+  #quote .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #quote .slot { font-size: .81rem; padding-inline: 2px; }
+  #quote .finder input { font-size: 1rem; }
+  .sample-car { width: 100%; }
+  .sample-car > span:last-child { margin-left: auto; }
+  #quote .finder input::placeholder { font-size: .89rem; }
+}
+@media (max-width: 374px) {
+  #quote .step { padding: 12px; }
+  #quote .step-list button { font-size: .8rem; }
+  #quote .co-split b { font-size: 1.08rem; }
+  #quote .deposit.show { padding-inline: 10px; gap: 7px; }
+  #quote .deposit > div + div { padding-left: 9px; }
+  #quote .deposit b { font-size: 1.04rem; }
+  #dockValue { font-size: .87rem; }
+  .mbar.quoting { grid-template-columns: 1.1fr 1.3fr; }
+}

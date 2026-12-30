@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import '../styles/booking.css';
 import { img, page } from '../lib/paths.js';
 // Fonts are served from the site itself (Latin only, from Google Fonts) and the two that
 // the first screen needs are preloaded, so the headline does not jump when they arrive.
@@ -44,7 +45,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 <link rel="preload" href={font('barlow-400.woff2')} as="font" type="font/woff2" crossorigin>
 <style is:inline set:html={fontFaces}></style>
 </head>
-<body>
+<body id="top">
 <div class="env" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <slot />
 <script>

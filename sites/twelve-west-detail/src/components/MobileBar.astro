@@ -4,4 +4,8 @@ import { shop } from '../data/shop.js';
 <div class="mbar">
   <a class="btn btn-ghost" href={shop.phoneHref}>Call</a>
   <a class="btn btn-blue" href="#quote">Build your quote</a>
+  <button type="button" id="dockTotal" aria-label="See your quote breakdown">
+    <span id="dockHint">Quote</span><b id="dockValue"></b>
+  </button>
+  <button type="button" class="btn btn-blue" id="dockNext">Extras →</button>
 </div>

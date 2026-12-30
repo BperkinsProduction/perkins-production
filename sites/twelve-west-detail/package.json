@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview --port 8772 --host 127.0.0.1"
+    "preview": "astro preview --port 8772 --host 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "meeting": "npm run build && node scripts/offline.mjs"
   },
   "dependencies": {
     "astro": "7.3.5"

@@ -1,6 +1,9 @@
 ---
 import { img, page } from '../lib/paths.js';
 import { shop } from '../data/shop.js';
+import { packages, coatings, money } from '../data/prices.js';
+const firstRate = (id: string) => money(Math.min(...packages.find((p) => p.id === id)!.prices));
+const startingPrices = 'Hand washes from ' + firstRate('ceramic-wash') + ', full details from ' + firstRate('silver') + ' and ceramic coatings from ' + money(coatings[0].from) + '.';
 
 // The film is scrubbed by scroll. Phones, upright tablets and reduced motion get the static hero.
 const film = page('film/hero-scrub.mp4');
@@ -11,7 +14,7 @@ const ending = img('hero-ending.jpg');
 const endingSet = [1200, 1800, 2400].map((w) => `${img(`w/hero-ending-${w}.webp`)} ${w}w`).join(', ');
 const endingSizes = '(prefers-reduced-motion: reduce) 100vw, (max-width: 1024px) 196vw, (pointer: coarse) 196vw, 600px';
 ---
-<section class="scrub-wrap" id="top" aria-label={`${shop.name}, Walkersville, Maryland`}>
+<section class="scrub-wrap" aria-label={`${shop.name}, Walkersville, Maryland`}>
   <div class="scrub-stage">
     <div class="poster" aria-hidden="true"></div>
     <video class="film" preload="none" muted playsinline aria-hidden="true" tabindex="-1" data-src={film} data-poster={poster} data-bytes="4930911"></video>
@@ -29,7 +32,7 @@ const endingSizes = '(prefers-reduced-motion: reduce) 100vw, (max-width: 1024px)
     </div>
     <div class="band b3" data-band="0.66,1" data-entrance="rise">
       <h2 class="split">Wax is dead.</h2>
-      <p class="sub">Ceramic protection, full details and interior steam cleaning. Every price is on this page.</p>
+      <p class="sub">{startingPrices}</p>
       <div class="ctas">
         <a class="btn btn-blue" href="#quote">Build your quote</a>
         <a class="btn btn-ghost" href={shop.phoneHref}>Call {shop.phone}</a>
@@ -53,9 +56,9 @@ const endingSizes = '(prefers-reduced-motion: reduce) 100vw, (max-width: 1024px)
   <div class="wrap">
     <span class="label">Walkersville, MD</span>
     <h1>Wax is <span>dead.</span></h1>
-    <p>Ceramic protection, full details and interior steam cleaning. Every price is on this page.</p>
+    <p>{startingPrices}</p>
     <div class="ctas">
-      <a class="btn btn-blue" href="#quote">Build your quote</a>
+      <a class="btn btn-blue" href="#packages">Compare packages</a>
       <a class="btn btn-ghost" href={shop.phoneHref}>Call {shop.phone}</a>
     </div>
   </div>
