@@ -1,0 +1,171 @@
+---
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+// Every path renders the same generic player. Titles, images, and the
+// original movie are opened on the viewer's device with the link fragment.
+export function getStaticPaths() {
+  const assets = new Set(readdirSync(join(process.cwd(), 'public', 'watch')));
+  return [...assets]
+    .filter(file => /^[0-9a-f]{20}\.info\.bin$/.test(file))
+    .map(file => {
+      const id = file.slice(0, 20);
+      if (!assets.has(id + '.video.bin')) throw new Error('Missing sealed media');
+      return { params: { id } };
+    });
+}
+const { id } = Astro.params;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive,nosnippet" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; media-src blob:; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Private video · Perkins Production</title>
+    <link rel="icon" href="/watch/brand.png" />
+    <script is:inline src="/watch/player.js" defer></script>
+    <style is:inline>
+      @font-face{font-family:DM;font-weight:100 900;font-display:swap;src:url(/watch/fonts/dm-sans-latin-wght-normal.woff2) format("woff2")}
+      @font-face{font-family:News;font-weight:100 900;font-display:swap;src:url(/watch/fonts/newsreader-latin-wght-normal.woff2) format("woff2")}
+      @font-face{font-family:News;font-weight:100 900;font-style:italic;font-display:swap;src:url(/watch/fonts/newsreader-latin-wght-italic.woff2) format("woff2")}
+      *{box-sizing:border-box}
+      [hidden]{display:none!important}
+      :root{--paper:#f8f7f2;--ink:#162f34;--sub:#455d5c;--gold:#e4c493;--line:#c9d4cb;--green:#155c53;--serif:News,Georgia,serif;--bar:70px;color:var(--ink);background:var(--paper);font:475 16px/1.45 DM,Arial,sans-serif;font-synthesis:none;-webkit-text-size-adjust:100%}
+      body,h1,h2,p,figure{margin:0}
+      button{cursor:pointer;font:inherit;color:inherit;background:transparent;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+      button:focus-visible,video:focus-visible{outline:3px solid #b55722;outline-offset:3px}
+      svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+      .wrap{width:min(90%,1130px);margin:auto}
+      header{background:var(--ink);color:var(--paper)}
+      .bar,.brand,.badge,.kicker,.stamp,.track button{display:flex;align-items:center}
+      .bar{height:var(--bar);justify-content:space-between;gap:8px}
+      .brand{font:480 25px/1 var(--serif);letter-spacing:-.045em;gap:11px;white-space:nowrap}
+      .brand img{width:45px;height:auto}
+      .brand span{margin-top:5px}
+      .badge,.kicker,.label{font-size:11px;font-weight:730;letter-spacing:.15em;text-transform:uppercase}
+      .badge{gap:7px;color:var(--gold);white-space:nowrap}
+      .badge svg{height:15px;width:15px}
+      main{min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar));display:grid;align-items:center;padding-block:28px max(28px,env(safe-area-inset-bottom))}
+      .gate{width:min(100%,460px);margin:auto}
+      .gate h1{font-size:clamp(39px,6vw,56px);margin-bottom:12px}
+      .gate p{max-width:40ch;color:var(--sub)}
+      .solid{background:var(--green);color:white;padding:12px 22px;border-radius:6px;min-height:46px;margin-top:18px;font-weight:640}
+      .feature{display:grid;grid-template-columns:minmax(0,1fr) min(48%,calc((100svh - var(--bar) - 56px) * .8),560px);grid-template-areas:"title film" "chapters film";gap:34px clamp(35px,6.4vw,95px);justify-content:center;align-items:center;width:100%;margin:auto}
+      .title{grid-area:title;align-self:end}
+      .kicker{color:var(--green);gap:10px;margin-bottom:22px;letter-spacing:.13em}
+      .kicker:before{content:"";height:1px;width:27px;background:currentColor}
+      h1{font:445 clamp(45px,5.7vw,78px)/.96 var(--serif);letter-spacing:-.052em;text-wrap:balance}
+      h1 em{font-weight:435;color:var(--green)}
+      #description{margin-top:16px;font-size:clamp(16px,1.5vw,19px);max-width:38ch;line-height:1.5;color:var(--sub);text-wrap:pretty}
+      .film{grid-area:film;align-self:center;position:relative;aspect-ratio:4/5;width:100%;background:#e9ece6;border-radius:10px;box-shadow:0 0 0 1px #193b321a,0 12px 36px #193b3214;isolation:isolate}
+      video,#poster,.cover{display:block;width:100%;height:100%;position:absolute;inset:0;border-radius:inherit;object-fit:contain}
+      video{background:#0f2629}
+      video:fullscreen{border-radius:0;background:black}
+      .cover{display:grid;place-items:center;z-index:1}
+      #poster{pointer-events:none;z-index:-1}
+      #play{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;border-radius:inherit}
+      .disc{background:#103f3bf7;box-shadow:0 3px 16px #0a34353b,0 0 0 5px #ffffff68;display:grid;place-items:center;width:clamp(62px,6.7vw,82px);aspect-ratio:1;border:2px solid #fffefa;color:#fffefa;border-radius:50%}
+      .disc svg{width:39%;height:39%;fill:currentColor;stroke:none;margin-left:5%}
+      .status{position:absolute;max-width:92%;bottom:12%;padding:9px 15px;background:#102e30f7;color:white;text-align:center;font-size:14px;font-weight:600;line-height:1.4;border-radius:6px;pointer-events:none;font-variant-numeric:tabular-nums}
+      .issue{background:#f8f7f2f7;padding:20px;border:1px solid var(--line);border-radius:7px;max-width:86%;text-align:center;color:var(--ink);box-shadow:0 2px 18px #102e301c}
+      .issue p{max-width:30ch}
+      .chapters{grid-area:chapters;align-self:start;max-width:435px;width:100%}
+      .label{color:var(--sub);margin-bottom:11px;font-size:10.5px}
+      .track{border-top:1px solid var(--line)}
+      .track button{width:100%;min-height:54px;gap:16px;border-bottom:1px solid var(--line);font-weight:630;text-align:left}
+      .track time{font-size:14px;font-weight:540;font-variant-numeric:tabular-nums;color:var(--sub);min-width:38px}
+      .track svg{margin-left:auto;width:14px;height:14px;color:var(--green)}
+      .track button[aria-current=true]{color:var(--green)}
+      .track button[aria-current=true] svg{fill:currentColor}
+      .caption{margin-top:16px;max-width:47ch;font-size:13px;line-height:1.5;color:var(--sub)}
+      @media(hover:hover){#play:hover .disc{background:#0d5c51}.track button:hover{background:#e9f0e8}.solid:hover{background:#104840}}
+      @media(max-height:720px) and (min-width:801px){
+        :root{--bar:56px}.wrap{width:min(92%,965px)}.feature{row-gap:22px;grid-template-columns:minmax(0,1fr) min(47%,max(276px,calc((100svh - var(--bar) - 48px)*.8)))}
+        main{padding-block:24px}.kicker{margin-bottom:15px}h1{font-size:clamp(40px,5vw,60px)}#description{margin-top:12px;font-size:16px}.track button{min-height:46px}.caption{margin-top:12px}
+      }
+      @media(max-width:800px){
+        :root{--bar:55px}.wrap{width:min(94%,510px)}.bar{width:min(92%,540px)}
+        .brand{font-size:20px;gap:8px}.brand img{width:33px}.badge{font-size:9.5px;gap:5px;letter-spacing:.105em}.badge svg{width:14px;height:14px}
+        main{align-items:start;padding-block:14px max(26px,env(safe-area-inset-bottom))}.gate{width:90%}
+        .feature{display:flex;flex-direction:column;gap:0;margin:0 auto}
+        .film{order:1;border-radius:7px;box-shadow:0 0 0 1px #193b3221,0 6px 18px #193b3210}
+        .chapters{order:2;max-width:none;margin:15px 0 0}
+        .label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+        .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fffefa}
+        .track button{border:0;min-height:62px;flex-direction:column-reverse;justify-content:center;gap:2px;font-size:14px;line-height:1.28}
+        .track button+button{border-left:1px solid var(--line)}
+        .track button:focus-visible{outline-offset:-3px}
+        .track time{font-size:12px;min-width:0}.track svg{display:none}
+        .track button[aria-current=true]{background:#e2ede5;box-shadow:inset 0 -2px var(--green)}
+        .caption{margin:11px 3px 0;font-size:12px;text-wrap:pretty}
+        .title{order:3;padding:22px 4px 0;align-self:start}
+        h1{font-size:clamp(34px,9.2vw,46px)}.kicker{margin-bottom:12px;font-size:10px}
+        #description{font-size:15px;margin-top:9px;max-width:47ch}
+      }
+      @media(max-width:359px){.brand{font-size:18px;gap:6px}.brand img{width:29px}.badge{font-size:8.5px;letter-spacing:.08em}.track button{font-size:13px}}
+      @media(orientation:landscape) and (max-height:510px){
+        :root{--bar:0px}header{display:none}main{padding:9px 0;align-items:center}.wrap{width:96%}
+        .feature{display:grid;grid-template-columns:minmax(0,1fr) calc((100svh - 18px)*.8);gap:10px 20px;grid-template-areas:"title film" "chapters film"}
+        .film{border-radius:5px}.title,.chapters{margin:0;padding:0}.title{align-self:end}
+        h1{font-size:clamp(27px,4.8vw,40px)}.kicker{font-size:9px;margin-bottom:8px}
+        #description{font-size:13px;line-height:1.35;margin-top:7px}.caption,.label{display:none}
+        .track{display:flex;flex-direction:column;border:0;border-radius:0;background:none}.track button{display:flex;flex-direction:row;justify-content:start;border:0;border-top:1px solid var(--line);min-height:44px;gap:12px;font-size:13px;padding:0 6px}.track button+button{border-left:0}.track time{min-width:30px;font-size:12px}.track svg{display:block;width:12px;height:12px}
+      }
+    </style>
+  </head>
+  <body data-document={id}>
+    <header>
+      <div class="wrap bar">
+        <div class="brand"><img alt="" width="45" height="36" src="/watch/brand.png" /><span>Perkins Production</span></div>
+        <div class="badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 4v3"/></svg>
+          Private preview
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="gate" id="gate">
+        <h1>Private video</h1>
+        <p id="message" role="status">Opening your link…</p>
+        <button class="solid" id="retry" type="button" hidden>Try again</button>
+        <noscript><p>Turn on JavaScript, then open the full link in Safari or Chrome.</p></noscript>
+      </div>
+      <article class="feature" id="feature" hidden>
+        <div class="title">
+          <div class="kicker">Mobile comparison <span aria-hidden="true">·</span> <span id="length"></span></div>
+          <h1 id="venue"></h1>
+          <p id="description"></p>
+        </div>
+        <figure class="film">
+          <video id="movie" playsinline muted preload="auto" aria-describedby="caption description"></video>
+          <div class="cover" id="cover">
+            <img id="poster" alt="" width="848" height="1060" />
+            <button id="play" type="button" aria-label="Play comparison">
+              <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.9c0-1.2 1.3-1.9 2.3-1.3L21 10.7a1.5 1.5 0 0 1 0 2.6L7.3 21.4c-1 .6-2.3-.1-2.3-1.3z"/></svg></span>
+            </button>
+            <span id="progress" class="status" hidden></span>
+            <div class="issue" id="issue" role="alert" hidden>
+              <p id="errorText"></p>
+              <button type="button" id="reload" class="solid">Try again</button>
+            </div>
+          </div>
+        </figure>
+        <div class="chapters">
+          <h2 class="label" id="chapters">Jump to a moment</h2>
+          <div class="track" role="group" aria-labelledby="chapters">
+            {['Overview', 'Choices', 'Inquiry'].map((label, index) => (
+              <button type="button" data-chapter={index}>
+                <time></time><span>{label}</span>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 3 11 7-11 7z" /></svg>
+              </button>
+            ))}
+          </div>
+          <p class="caption" id="caption">Current site on the left. Proposed design with sample photos on the right.</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
