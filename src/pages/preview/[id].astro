@@ -1,0 +1,47 @@
+---
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+// Build an unlisted shell for each sealed document. No titles, keys or
+// client names belong in public build data, routes, logs or social cards.
+export function getStaticPaths() {
+  return readdirSync(join(process.cwd(), 'public', 'preview'))
+    .filter(name => /^[0-9a-f]{20}\.bin$/.test(name))
+    .map(name => ({ params: { id: name.slice(0, -4) } }));
+}
+const { id } = Astro.params;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive,nosnippet" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'self' blob:; worker-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Private preview · Perkins Production</title>
+    <link rel="icon" href="data:," />
+    <style is:inline>
+      *{box-sizing:border-box}
+      body{margin:0;background:#f8f7f2;color:#162f34;font:16px/1.5 system-ui,sans-serif}
+      main{display:grid;align-content:center;justify-items:start;width:min(86%,32rem);min-height:100vh;min-height:100svh;margin:auto;padding:2rem 0}
+      small{display:flex;gap:12px;align-items:center;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#155c53}
+      small:before{content:"";width:2rem;height:1px;background:currentColor}
+      h1{font:normal clamp(2.35rem,8vw,3.4rem)/1.04 Georgia,serif;letter-spacing:-.045em;margin:1.1rem 0 .75rem}
+      p{max-width:38ch;margin:0 0 1rem;color:#455d5c}
+      button{font:inherit;font-weight:600;min-height:48px;padding:.65rem 1.3rem;border-radius:5px;background:#155c53;color:white;border:none;cursor:pointer}
+    </style>
+    <script is:inline src="/preview/open.js" defer></script>
+  </head>
+  <body data-document={id}>
+    <main>
+      <small>Perkins Production</small>
+      <div role="status" aria-live="polite">
+        <h1 id="heading">Private preview</h1>
+        <p id="message">Opening your preview…</p>
+      </div>
+      <button type="button" id="retry" hidden>Try again</button>
+      <noscript><p>Turn on JavaScript and reopen the complete preview link in your browser.</p></noscript>
+    </main>
+  </body>
+</html>
