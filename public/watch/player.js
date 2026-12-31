@@ -83,7 +83,7 @@
   const timestamp = at => Math.floor(at / 60) + ':' + String(Math.floor(at % 60)).padStart(2, '0');
 
   async function showFilm(key, info) {
-    const { name, first, last, idea, time, poster, demo, ask, bytes } = info;
+    const { name, first, last, idea, time, poster, demo, ask, bytes, site } = info;
     if (!Number.isSafeInteger(bytes) || bytes < 100000 || bytes > 32 * 1024 * 1024 ||
         !poster.startsWith('data:image/jpeg;base64,') || !(demo > 0 && ask > demo)) {
       gate(incomplete);
@@ -100,6 +100,16 @@
     movie.setAttribute('aria-label', name + ' mobile website comparison');
     movie.muted = true;
     $('play').setAttribute('aria-label', 'Play ' + name + ' comparison, ' + time);
+    // A combined preview contains exactly one site link. Keep it inside
+    // the authenticated metadata and only allow a first-party preview.
+    if (typeof site === 'string' &&
+        /^https:\/\/www\.perkinsproduction\.com\/preview\/[a-f0-9]{20}\/#[A-Za-z0-9_-]{43}$/.test(site)) {
+      const action = $('trySite');
+      action.href = site;
+      action.setAttribute('aria-label', 'Try the new website for ' + name);
+      action.hidden = false;
+      action.addEventListener('click', () => movie.pause());
+    }
     $('gate').hidden = true;
     $('feature').hidden = false;
 

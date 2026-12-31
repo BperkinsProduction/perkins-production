@@ -114,6 +114,24 @@ const { id } = Astro.params;
         #description{font-size:13px;line-height:1.35;margin-top:7px}.caption,.label{display:none}
         .track{display:flex;flex-direction:column;border:0;border-radius:0;background:none}.track button{display:flex;flex-direction:row;justify-content:start;border:0;border-top:1px solid var(--line);min-height:44px;gap:12px;font-size:13px;padding:0 6px}.track button+button{border-left:0}.track time{min-width:30px;font-size:12px}.track svg{display:block;width:12px;height:12px}
       }
+      .try{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;background:var(--green);color:#fffefa;padding:14px 20px;margin:0 0 24px 0;text-decoration:none;border-radius:7px;font:670 17px/1.2 DM,Arial,sans-serif;letter-spacing:-.025em;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+      .try:focus-visible{outline:3px solid #995220;outline-offset:3px}
+      .try:hover,.try:active{background:#10463f}
+      .try svg{height:22px;width:22px}
+      @media(max-width:800px){.try{margin-bottom:12px;min-height:54px;font-size:16px;padding:13px 17px}}
+      @media(min-width:801px) and (max-height:770px){.try{margin-bottom:16px;min-height:48px}.feature{row-gap:18px}}
+      @media(orientation:landscape) and (max-height:510px){.try{margin-bottom:9px;min-height:44px;font-size:15px;padding:10px 13px}.kicker{margin-bottom:6px}}
+      @media(orientation:landscape) and (max-height:380px){.title .kicker,#description{display:none}.track button{min-height:44px}}
+      @media(max-width:800px) and (orientation:portrait){
+        .film{max-width:max(248px,calc((100svh - 150px) * .8))}
+      }
+      @media(max-width:800px) and (orientation:portrait) and (max-height:600px){
+        :root{--bar:44px}
+        main{padding-top:8px}
+        .film{max-width:max(248px,calc((100svh - 122px) * .8))}
+        .chapters{margin-top:10px}
+        .try{min-height:48px;padding-block:10px}
+      }
     </style>
   </head>
   <body data-document={id}>
@@ -154,6 +172,10 @@ const { id } = Astro.params;
           </div>
         </figure>
         <div class="chapters">
+          <a id="trySite" class="try" rel="noreferrer" hidden>
+            Try the new website
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+          </a>
           <h2 class="label" id="chapters">Jump to a moment</h2>
           <div class="track" role="group" aria-labelledby="chapters">
             {['Overview', 'Choices', 'Inquiry'].map((label, index) => (
@@ -163,7 +185,7 @@ const { id } = Astro.params;
               </button>
             ))}
           </div>
-          <p class="caption" id="caption">Current site on the left. Proposed design with sample photos on the right.</p>
+          <p class="caption" id="caption">Current website on the left. The proposed site on the right uses AI-generated sample photos.</p>
         </div>
       </article>
     </main>
